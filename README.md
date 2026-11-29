@@ -52,12 +52,16 @@ The **Smart recipe matches** panel uses simple ingredient overlap, ratings and p
 - **Chai-spiced apple pie** (D02): **4.5/5**.
 - **Cumberland, chipolata & beef stuffing** (S01): unrated, estimated six-serving bread-forward reconstruction, with 200g coarse dried breadcrumbs, 100g Cumberland sausage, 100g chipolata and 50g beef mince. Includes a full method, scalable ingredients and meal planner/shopping list support. The indicative nutrition is about 250 kcal per serving (excluding optional oil). The original recipe had no quantities, so adjust and confirm after cooking.
 
+## Coriander rice
+
+- **Coriander Rice** (S02): **5/5**, from the user-supplied photograph of *Gourmet*, April 1997. Yield is about 3 cups cooked, recorded as six half-cup side servings. Uses rinsed jasmine rice, sliced garlic, fresh coriander and olive oil. The photo was uploaded twice with identical file contents, so only one recipe was added. Metric conversions (185g dry rice and 475ml water) and nutrition are approximate. Includes meal-planner and shopping-list support.
+
 ## What is included
 
-- 19 main dishes, two rated Thanksgiving apple pies and one reconstructed stuffing side.
+- 19 main dishes, two rated Thanksgiving apple pies and two side dishes (reconstructed stuffing and coriander rice).
 - The five dishes rated exactly 1 or 2 are excluded from the shipped dataset, not merely hidden with CSS.
 - The 2.5-rated chipotle beef bowls remain included with their lower rating. Change this rule if you want to exclude anything below 3.
-- 15 quantified recipes, including two pies and the estimated stuffing.
+- 16 quantified recipes, including two pies, the estimated stuffing and coriander rice.
 - Seven earlier recipes are summary-only because complete original ingredient amounts/instructions could not be verified. They are clearly marked and have no invented nutrition facts.
 - Serving-size controls for complete savoury recipes (2, 4 or 6); full-sized pies are kept at their original eight-slice tin yield.
 - Per-serving estimated calories, protein, carbohydrates, fat and fibre where quantities were available.

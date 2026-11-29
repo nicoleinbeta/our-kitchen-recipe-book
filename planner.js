@@ -45,6 +45,7 @@
     [/rosemary/i,'rosemary','Rosemary','Fresh vegetables & herbs'],
     [/\bthyme\b/i,'thyme','Thyme','Fresh vegetables & herbs'],
     [/\bbreadcrumbs?\b/i,'breadcrumbs','Breadcrumbs','Cupboard'],
+    [/\b(?:long.grain|jasmine|basmati|white) rice\b/i,'dry-rice','Dry rice','Cupboard'],
     [/greek yoghurt|plain.*yoghurt/i,'yoghurt','Greek yoghurt','Chilled & dairy'],
     [/\bfeta\b/i,'feta','Feta','Chilled & dairy'],
     [/mature cheddar|\bcheddar\b/i,'cheddar','Mature cheddar','Chilled & dairy'],

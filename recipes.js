@@ -774,6 +774,49 @@ const RECIPE_DATA = [
     "recipeNote": "Reconstructed from the Thanksgiving version and scaled to six side servings. Quantities are estimates for a soft, bread-forward stuffing with small pieces of meat; adjust the stock by feel, and refine after cooking."
   },
   {
+    "id": "S02",
+    "title": "Coriander Rice",
+    "rating": 5,
+    "cuisine": "American-style herb rice",
+    "type": "Side",
+    "baseServings": 6,
+    "minutes": 25,
+    "emoji": "🍚",
+    "protein": "No main protein",
+    "region": "North America",
+    "tags": [
+      "coriander",
+      "rice",
+      "jasmine rice",
+      "garlic",
+      "herbs",
+      "vegetarian"
+    ],
+    "extras": [],
+    "ingredients": [
+      "475ml water (2 US cups)",
+      "1 tsp salt",
+      "1 tsp olive oil",
+      "2 garlic cloves, thinly sliced",
+      "185g dry long-grain rice (about 1 US cup; rinsed jasmine rice used)",
+      "1 small bunch fresh coriander (use ⅓ cup chopped leaves)",
+      "Black pepper, to taste"
+    ],
+    "steps": [
+      "Put the water, salt, olive oil and thinly sliced garlic in a saucepan with a tight-fitting lid. Bring to the boil.",
+      "Stir in the rinsed rice, cover and cook over a low heat until the water has been absorbed and the rice is tender, about 20 minutes. The original recipe notes that a Le Creuset pan can take only 10–12 minutes; check the rice and follow your pan's behaviour.",
+      "Fluff the rice with a fork, fold through the chopped fresh coriander and season with extra salt and black pepper to taste."
+    ],
+    "nutrition": {
+      "kcal": 121,
+      "protein": 2.3,
+      "carbs": 24.1,
+      "fat": 0.9,
+      "fibre": 0.6
+    },
+    "recipeNote": "Source: Gourmet, April 1997 (user-supplied photograph). Original yield: about 3 US cups of cooked rice, here divided into six half-cup side servings. US cup conversions and nutrition are approximate. The source uses 1 cup of long-grain rice and ⅓ cup chopped coriander."
+  },
+  {
     "id": "D01",
     "title": "Jack Daniel's caramel apple pie",
     "rating": 4,
