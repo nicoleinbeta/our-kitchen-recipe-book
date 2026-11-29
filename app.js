@@ -18,6 +18,12 @@
     sourcream:{ label:'Sour cream (30g)', n:{kcal:58,protein:0.7,carbs:0.9,fat:5.7,fibre:0} }
   };
   function esc(s) { return String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+  function sourceCredit(r) {
+    if (!r.source || !String(r.source.url).startsWith('https://')) return '';
+    let html = '<section class="detail-section"><h3>Source & attribution</h3><p class="mini-note">Recipe by <a href="' + esc(r.source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.source.name) + '</a>. The cooking instructions are condensed; visit the original for full details.';
+    if (r.supplementarySource?.url) html += ' Dressing ingredients were also checked against <a href="' + esc(r.supplementarySource.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.supplementarySource.name) + '</a>.';
+    return html + '</p></section>';
+  }
   function ratingFor(r) { return Object.prototype.hasOwnProperty.call(storedRatings,r.id) ? storedRatings[r.id] : r.rating; }
   function groupFor(r) { const s=ratingFor(r); return s===null||s===undefined?'unrated':s>=4.5?'favourite':s>=4?'rotation':'improve'; }
   function qualifying(r) { const s=ratingFor(r); return s==null || s>2; }
@@ -41,7 +47,7 @@
     return `<button class="recipe-card" data-id="${esc(r.id)}" aria-label="Open ${esc(r.title)}">
       <div class="card-top"><span class="dish-art ${esc(r.type)}">${esc(r.emoji)}</span><span class="rating ${ratingFor(r)==null?'unrated':''}">${esc(ratingText(r))}</span></div>
       <div class="card-body"><div class="card-meta">${esc(r.cuisine)} · ${esc(r.type)}${r.type!=="Dessert"?" · "+esc((r.proteins&&r.proteins.length>1)?r.proteins.join(" + "):r.protein):""}</div><h3>${esc(r.title)}</h3></div>
-      <div class="card-bottom"><span class="card-time">◷ ${r.minutes>0?r.minutes+' min':'Time to confirm'} <span class="card-full"> · ${r.draft?'Draft':detailed?'Full recipe':'Summary only'}</span></span><span class="card-cta">View recipe →</span></div>
+      <div class="card-bottom"><span class="card-time">◷ ${esc(r.timeLabel||(r.minutes>0?r.minutes+' min':'Time to confirm'))} <span class="card-full"> · ${r.draft?'Draft':detailed?'Full recipe':'Summary only'}</span></span><span class="card-cta">View recipe →</span></div>
     </button>`;
   }
   function renderGrid() {
@@ -50,7 +56,7 @@
     $('emptyState').hidden=arr.length>0;
     $('resultCount').textContent=`${arr.length} shown`;
     const eligible=allValid();
-    $('recipeCount').textContent=`${eligible.filter(r=>r.type!=='Dessert'&&r.type!=='Side').length} main recipes${eligible.some(r=>r.type==='Side')?' · '+eligible.filter(r=>r.type==='Side').length+' side':''}`;
+    $('recipeCount').textContent=`${eligible.filter(r=>['Main','Soup','Breakfast'].includes(r.type)).length} main recipes${eligible.some(r=>r.type==='Side')?' · '+eligible.filter(r=>r.type==='Side').length+(eligible.filter(r=>r.type==='Side').length===1?' side':' sides'):''}`;
     $('fiveStarCount').textContent=`${eligible.filter(r=>ratingFor(r)===5).length} five-star favourites`;
   }
   function formatQty(n,unit) {
@@ -109,14 +115,15 @@
       `<div class="info-box"><strong>Full recipe needs recovering</strong>The precise method and quantities have not yet been added for this recipe.</div>`;
     const ratingOptions=['','1','1.5','2','2.5','3','3.5','4','4.5','5'].map(s=>`<option value="${s}" ${(ratingFor(r)??'').toString()===s?'selected':''}>${s?s+'/5':'Unrated'}</option>`).join('');
     $('detailContent').innerHTML=`
-      <header class="detail-header"><div class="eyebrow dark">${esc(r.cuisine)} · ${esc(r.type)}${r.type!=="Dessert"?" · "+esc((r.proteins&&r.proteins.length>1)?r.proteins.join(" + "):r.protein):""}</div><h2 id="detailTitle">${esc(r.emoji)} ${esc(r.title)}</h2><div class="detail-byline"><span class="rating ${ratingFor(r)==null?'unrated':''}">${esc(ratingText(r))}</span><span>◷ ${r.minutes>0?r.minutes+' minutes':'Time to confirm'}</span><span>· ${r.draft?'Draft · quantities to confirm':full?'Complete recipe':'Overview only'}</span></div>
+      <header class="detail-header"><div class="eyebrow dark">${esc(r.cuisine)} · ${esc(r.type)}${r.type!=="Dessert"?" · "+esc((r.proteins&&r.proteins.length>1)?r.proteins.join(" + "):r.protein):""}</div><h2 id="detailTitle">${esc(r.emoji)} ${esc(r.title)}</h2><div class="detail-byline"><span class="rating ${ratingFor(r)==null?'unrated':''}">${esc(ratingText(r))}</span><span>◷ ${esc(r.timeLabel||(r.minutes>0?r.minutes+' minutes':'Time to confirm'))}</span><span>· ${r.draft?'Draft · quantities to confirm':full?'Complete recipe':'Overview only'}</span></div>
       <div class="rating-update"><label for="ratingEdit">Joint rating:</label><select id="ratingEdit" aria-label="Edit joint rating">${ratingOptions}</select><span class="mini-note">1 or 2 stars hides this dish from the book.</span></div>
-      <div class="detail-actions">${full && !r.draft && r.type!=="Dessert"?'<button class="button dark" id="addPlanBtn">Add to meal plan</button>':''}<button class="button" id="printBtn">Print recipe</button><button class="button" id="copyBtn">Copy recipe</button></div></header>
-      <section class="detail-section"><div class="section-minihead"><h3>Ingredients</h3>${r.draft?'<span class="fixed-label">Quantities to confirm</span>':fixed?'<span class="fixed-label">One 23cm pie · 8 slices</span>':(full?`<div class="serve-control" aria-label="Serving size">${[2,4,6].map(n=>`<button type="button" class="${state.servings===n?'active':''}" data-serving="${n}" aria-pressed="${state.servings===n}">${n}</button>`).join('')}</div>`:'<span class="fixed-label">Amounts to verify</span>')}</div>
+      <div class="detail-actions">${full && !r.draft && r.plannerReady!==false && r.type!=="Dessert"?'<button class="button dark" id="addPlanBtn">Add to meal plan</button>':''}<button class="button" id="printBtn">Print recipe</button><button class="button" id="copyBtn">Copy recipe</button></div></header>
+      <section class="detail-section"><div class="section-minihead"><h3>Ingredients</h3>${r.draft?'<span class="fixed-label">Quantities to confirm</span>':fixed?`<span class="fixed-label">${esc(r.yieldLabel||'One 23cm pie · 8 slices')}</span>`:(full?`<div class="serve-control" aria-label="Serving size">${[2,4,6].map(n=>`<button type="button" class="${state.servings===n?'active':''}" data-serving="${n}" aria-pressed="${state.servings===n}">${n}</button>`).join('')}</div>`:'<span class="fixed-label">Amounts to verify</span>')}</div>
       ${contents}${full&&!fixed&&!r.draft?`<p class="servings-info">Scaled from the original ${r.baseServings}-serving recipe. Cooking times, oven temperatures, tin sizes and ingredient cuts do not scale automatically. Adjust equipment as needed.</p>`:''}
       </section>
       ${r.recipeNote?`<p class="mini-note">${esc(r.recipeNote)}</p>`:''}
       <section class="detail-section"><h3>Method</h3>${steps}</section>
+      ${sourceCredit(r)}
       ${r.servingSuggestion?`<section class="detail-section"><h3>Optional serving idea</h3><p class="detail-note">${esc(r.servingSuggestion)}</p></section>`:''}
 
       <section class="detail-section"><h3>Nutrition per serving</h3><div id="nutritionGrid">${r.nutrition?nutrientTable(selectedNutrition(r),'Estimated per-serving nutrition'):`<div class="info-box">${esc(r.nutritionNote||'Nutrition is not available until ingredient quantities and serving yield have been confirmed.')}</div>`}</div><p class="mini-note">Indicative only. Calculated from typical raw ingredient values and assumed edible weights; brands, oil use and cooking losses change the result. UK carbohydrates are shown separately from fibre. Ticking an accompaniment below updates the five nutrition boxes above. The base recipe is unchanged.</p></section>
@@ -137,7 +144,7 @@
       if(r.nutrition) $('nutritionGrid').innerHTML=nutrientTable(selectedNutrition(r),'Nutrition including selected accompaniments');
     }));
     const planButton=$('addPlanBtn');
-    if(full && !r.draft && r.type!=='Dessert' && planButton) planButton.addEventListener('click',()=>{
+    if(full && !r.draft && r.plannerReady!==false && r.type!=='Dessert' && planButton) planButton.addEventListener('click',()=>{
       document.dispatchEvent(new CustomEvent('ourKitchen:addRecipe',{detail:{id:r.id,servings:state.servings}}));
       closeDetail();
     });
@@ -145,8 +152,9 @@
     $('copyBtn').addEventListener('click',()=>{
       const ingredients=r.ingredients.length?r.ingredients.map(v=>'• '+(fixed||r.draft?v:scaleLine(v,f))).join('\n'):'Full ingredients not yet recovered';
       const method=r.steps.length?r.steps.map((s,i)=>`${i+1}. ${s}`).join('\n'):'Full method not yet recovered';
-      const info=`${r.title}\n${r.draft?'Draft · quantities and servings to confirm':fixed?'One pie, 8 slices':state.servings+' servings'} | ${r.minutes>0?r.minutes+' minutes':'Time to confirm'} | ${ratingText(r)}\n\nINGREDIENTS\n${ingredients}\n\nMETHOD\n${method}${r.servingSuggestion?'\n\nOPTIONAL SERVING IDEA\n'+r.servingSuggestion:''}${r.recipeNote?'\n\nRECIPE NOTE\n'+r.recipeNote:''}\n\n${r.nutrition?'Nutrition is an estimate only.':'Nutrition not calculated: quantities and yield to confirm.'}`;
-      if(navigator.clipboard?.writeText){navigator.clipboard.writeText(info).then(()=>showToast('Recipe copied.'),()=>fallbackCopy(info));}else fallbackCopy(info);
+      const info=`${r.title}\n${r.draft?'Draft · quantities and servings to confirm':fixed?(r.yieldLabel||'One pie, 8 slices'):state.servings+' servings'} | ${r.minutes>0?r.minutes+' minutes':'Time to confirm'} | ${ratingText(r)}\n\nINGREDIENTS\n${ingredients}\n\nMETHOD\n${method}${r.servingSuggestion?'\n\nOPTIONAL SERVING IDEA\n'+r.servingSuggestion:''}${r.recipeNote?'\n\nRECIPE NOTE\n'+r.recipeNote:''}\n\n${r.nutrition?'Nutrition is an estimate only.':'Nutrition not calculated: quantities and yield to confirm.'}`;
+      const credited=info+(r.source?.url?'\n\nORIGINAL SOURCE: '+r.source.name+'\n'+r.source.url:'');
+      if(navigator.clipboard?.writeText){navigator.clipboard.writeText(credited).then(()=>showToast('Recipe copied.'),()=>fallbackCopy(credited));}else fallbackCopy(credited);
     });
   }
   function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try {document.execCommand('copy');showToast('Recipe copied.');}catch(_){showToast('Copy unavailable in this browser.');}a.remove();}

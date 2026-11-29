@@ -60,9 +60,13 @@ The **Smart recipe matches** panel uses simple ingredient overlap, ratings and p
 
 - **Flank Steak with Honey, Soy & Ginger Marinade** (R25): rated **5/5**, transcribed from the user-supplied photograph. Original quantities: 3 tbsp honey, ¾ US cup salad oil, 2 tbsp red wine vinegar, 1 tsp garlic powder, ¼ US cup soy sauce, 1½ tsp ground ginger, onion powder or green onion to taste, and one flank steak. Source uses overnight marination and charcoal grilling around 5 minutes per side; handwritten gas grill note gives 500°F and around 3 minutes per side. Food safety adjustments: overnight refrigeration rather than leaving raw steak at room temperature for hours; baste only with clean reserved or thoroughly boiled used marinade. Estimated 650–800g steak and four servings were not specified in the original. No calorie/macronutrient figures are shown because much of the marinade is discarded and meat weight is unknown. Active cooking time excludes overnight marination.
 
+## Curated recipes with original attribution
+
+Ten source-linked recipes were added on 29 November 2026, credited to Dishoom, Sarah's Vegan Kitchen, Purple Carrot, The Tofoo Co, Kitchen Sanctuary, The Simple Veganista, Jim Lahey/Mark Bittman, Epicurious/Bon Appétit, Love and Lemons and Sophisticated Gourmet. Source links appear in recipe details and copied recipes. Entries are unrated; liked links are not automatically five-star tested dishes. Steps are paraphrased. Purple Carrot's public listing omits quantities, so its tacos remain a draft without shopping. Dishoom's dressing components came from POT GANG's Dishoom-attributed recipe. The old Mark Bittman URL was inaccessible; the official Bittman Project version was used. Baking entries have fixed yields and are not dinner-planner recipes. External nutrition totals are left uncalculated.
+
 ## What is included
 
-- 20 main dishes, two rated Thanksgiving apple pies and two side dishes (reconstructed stuffing and coriander rice).
+- 25 main dishes and soups, two rated Thanksgiving apple pies, three side dishes and four baking recipes.
 - The five dishes rated exactly 1 or 2 are excluded from the shipped dataset, not merely hidden with CSS.
 - The 2.5-rated chipotle beef bowls remain included with their lower rating. Change this rule if you want to exclude anything below 3.
 - 17 recipes with ingredient quantities, including two pies, the estimated stuffing and coriander rice. The flank steak marinade has amounts, but no verified nutrition because most is discarded.

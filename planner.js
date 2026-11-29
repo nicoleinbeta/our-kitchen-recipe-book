@@ -38,6 +38,7 @@
     [/watercress|salad leaves/i,'salad-leaves','Salad leaves','Fresh vegetables & herbs'],
     [/cucumbers?/i,'cucumber','Cucumber','Fresh vegetables & herbs'],
     [/fresh ginger|grated ginger/i,'ginger','Fresh ginger','Fresh vegetables & herbs'],
+    [/\blime juice\b/i,'lime-juice','Lime juice','Fresh vegetables & herbs'],
     [/\blimes?\b/i,'limes','Limes','Fresh vegetables & herbs'],
     [/\blemons?\b/i,'lemons','Lemons','Fresh vegetables & herbs'],
     [/fresh coriander|chopped coriander/i,'coriander','Fresh coriander','Fresh vegetables & herbs'],
@@ -46,6 +47,16 @@
     [/\bthyme\b/i,'thyme','Thyme','Fresh vegetables & herbs'],
     [/\bbreadcrumbs?\b/i,'breadcrumbs','Breadcrumbs','Cupboard'],
     [/\b(?:long.grain|jasmine|basmati|white) rice\b/i,'dry-rice','Dry rice','Cupboard'],
+    [/\bchickpeas?\b/i,'chickpeas','Chickpeas','Tins & jars'],
+    [/\btempeh\b/i,'tempeh','Tempeh','Meat, fish & eggs'],
+    [/\bsilken tofu\b/i,'silken-tofu','Silken tofu','Meat, fish & eggs'],
+    [/\bsweet potatoes?\b/i,'sweet-potato','Sweet potatoes','Fresh vegetables & herbs'],
+    [/\bparsnips?\b/i,'parsnips','Parsnips','Fresh vegetables & herbs'],
+    [/\bbroccoli\b/i,'broccoli','Broccoli','Fresh vegetables & herbs'],
+    [/\bcoconut milk\b/i,'coconut-milk','Coconut milk','Tins & jars'],
+    [/\bred lentils\b/i,'red-lentils','Red lentils','Cupboard'],
+    [/\borzo\b/i,'orzo','Orzo','Cupboard'],
+    [/\btahini\b/i,'tahini','Tahini','Tins & jars'],
     [/\bhoney\b/i,'honey','Honey','Cupboard'],
     [/red wine vinegar/i,'red-wine-vinegar','Red wine vinegar','Cupboard'],
     [/\bgarlic powder\b/i,'garlic-powder','Garlic powder','Herbs & spices'],
@@ -112,6 +123,7 @@
   }
   function ingredient(raw){
     raw=String(raw).replace(/\*\*/g,'').trim();
+    if(/lime and chilli dressing, from the batch below/i.test(raw)) return null;
     if(/^(?:optional|pinch of|tiny pinch)/i.test(raw)||/\boptional per serving\b/i.test(raw))return null;
     if(/^(?:\d[\d.–]*\s*(?:ml|litres?|tbsp)\s+)?water\b/i.test(raw)||/\bwater, if needed\b/i.test(raw))return null;
     const rule=aliases.find(x=>x[0].test(raw));
