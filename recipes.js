@@ -715,6 +715,49 @@ const RECIPE_DATA = [
     }
   },
   {
+    "id": "R25",
+    "title": "Flank Steak with Honey, Soy & Ginger Marinade",
+    "rating": 5,
+    "cuisine": "American grill",
+    "type": "Main",
+    "baseServings": 4,
+    "minutes": 20,
+    "emoji": "🥩",
+    "protein": "Beef",
+    "region": "North America",
+    "tags": [
+      "flank steak",
+      "grilled beef",
+      "soy",
+      "honey",
+      "ginger",
+      "marinade",
+      "barbecue"
+    ],
+    "extras": [],
+    "ingredients": [
+      "1 flank steak (about 650–800g suggested for 4 servings; original size unspecified)",
+      "45ml honey (3 tbsp)",
+      "180ml neutral salad oil (¾ US cup)",
+      "30ml red wine vinegar (2 tbsp)",
+      "1 tsp garlic powder",
+      "60ml soy sauce (¼ US cup)",
+      "1.5 tsp ground ginger",
+      "Optional: Onion powder or finely chopped spring onion, to taste"
+    ],
+    "steps": [
+      "Mix the honey, salad oil, red wine vinegar, garlic powder, soy sauce, ground ginger and your choice of onion powder or spring onion thoroughly to make the marinade.",
+      "Reserve a small portion of the marinade in a clean container if you want to baste the steak while cooking. Place the flank steak in a shallow non-reactive dish or food-safe bag with the remaining marinade, turning to coat fully. Cover and refrigerate overnight, turning occasionally.",
+      "Remove the steak from the fridge shortly before grilling and let excess marinade drip off. Do not leave raw meat marinating at room temperature for hours, even though the original printed recipe suggests this.",
+      "For the original charcoal method, grill over glowing coals for approximately 5 minutes per side for medium-rare, depending on thickness and heat. Alternatively, the handwritten gas-grill note says 500°F (about 260°C) for approximately 3 minutes per side. Adjust by thickness and check doneness with a food thermometer.",
+      "Baste only with marinade that was reserved before it touched raw meat; otherwise boil used marinade thoroughly before using it as a sauce. Watch for flare-ups from the oil and honey.",
+      "Rest the steak for 5–10 minutes, then cut into thin slices on the diagonal, against the grain."
+    ],
+    "nutrition": null,
+    "nutritionNote": "Nutrition cannot be estimated reliably: much of the 180ml oil-based marinade is discarded, the amount absorbed is unknown, and the original recipe does not specify the weight of the steak.",
+    "recipeNote": "Source: user-supplied photograph of 'Flank Steak'. The original typed recipe uses overnight marination, charcoal grilling around 5 minutes per side, and thin diagonal slicing. Handwritten gas-grill alternative: 500°F (260°C), around 3 minutes per side. The original suggests leaving the meat in marinade at room temperature for most of the day; this has been changed to refrigerated marination for food safety. The suggested 650–800g weight and four-serving yield are estimates, not stated in the original. Active time excludes overnight marination."
+  },
+  {
     "id": "S01",
     "title": "Cumberland, chipolata & beef stuffing",
     "rating": null,

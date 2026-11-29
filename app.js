@@ -92,7 +92,7 @@
     return result;
   }
   function nutrientWithExtras(r) {
-    if(!r.nutrition) return `<div class="info-box"><strong>Nutrition not available yet</strong>The earlier recipe's original ingredient quantities need to be recovered before we can calculate meaningful per-serving values.</div>`;
+    if(!r.nutrition) return `<div class="info-box"><strong>Nutrition not available yet</strong>${esc(r.nutritionNote||'The earlier recipe needs confirmed ingredient quantities and serving yield before nutrition can be calculated.')}</div>`;
     const result={...r.nutrition};
     for(const key of state.extras){const n=EXTRAS[key].n;for(const k of Object.keys(result))result[k]+=n[k];}
     return `<div class="summary-nutrition">${state.extras.length?'Base meal + selected extras':'Base meal'}: <strong>≈ ${Math.round(result.kcal)} kcal</strong> per serving · ${result.protein.toFixed(1)}g protein · ${result.carbs.toFixed(1)}g carbs · ${result.fat.toFixed(1)}g fat · ${result.fibre.toFixed(1)}g fibre</div>`;
@@ -119,7 +119,7 @@
       <section class="detail-section"><h3>Method</h3>${steps}</section>
       ${r.servingSuggestion?`<section class="detail-section"><h3>Optional serving idea</h3><p class="detail-note">${esc(r.servingSuggestion)}</p></section>`:''}
 
-      <section class="detail-section"><h3>Nutrition per serving</h3><div id="nutritionGrid">${r.nutrition?nutrientTable(selectedNutrition(r),'Estimated per-serving nutrition'):`<div class="info-box">Nutrition is not available until ingredient quantities and serving yield have been confirmed.</div>`}</div><p class="mini-note">Indicative only. Calculated from typical raw ingredient values and assumed edible weights; brands, oil use and cooking losses change the result. UK carbohydrates are shown separately from fibre. Ticking an accompaniment below updates the five nutrition boxes above. The base recipe is unchanged.</p></section>
+      <section class="detail-section"><h3>Nutrition per serving</h3><div id="nutritionGrid">${r.nutrition?nutrientTable(selectedNutrition(r),'Estimated per-serving nutrition'):`<div class="info-box">${esc(r.nutritionNote||'Nutrition is not available until ingredient quantities and serving yield have been confirmed.')}</div>`}</div><p class="mini-note">Indicative only. Calculated from typical raw ingredient values and assumed edible weights; brands, oil use and cooking losses change the result. UK carbohydrates are shown separately from fibre. Ticking an accompaniment below updates the five nutrition boxes above. The base recipe is unchanged.</p></section>
       ${r.extras.length?`<section class="detail-section"><h3>Make it your own</h3><p class="mini-note">Extra additions, usually for Tom's higher-fat keto plate. Tick to see their additional nutrition per serving. These are <strong>extra</strong> portions on top of the base recipe.</p><div class="extra-list">${r.extras.map(k=>`<label class="extra-row"><input type="checkbox" data-extra="${k}" ${state.extras.includes(k)?'checked':''}><span class="extra-name">${esc(EXTRAS[k].label)}</span><small>+${EXTRAS[k].n.kcal} kcal</small></label>`).join('')}</div><div id="extraTotals">${nutrientWithExtras(r)}</div></section>`:''}
 
       `;
