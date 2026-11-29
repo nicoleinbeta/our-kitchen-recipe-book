@@ -32,16 +32,16 @@
       const haystack=[r.title,r.cuisine,r.region,r.protein,...(r.proteins||[]),...(r.tags||[]),r.type,r.outline||'',...r.ingredients].join(' ').toLowerCase();
       return !state.query || haystack.includes(state.query);
     });
-    arr.sort((a,b) => state.sort==='az'?a.title.localeCompare(b.title):state.sort==='quick'?a.minutes-b.minutes:(ratingFor(b)??-1)-(ratingFor(a)??-1)||a.title.localeCompare(b.title));
+    arr.sort((a,b) => state.sort==='az'?a.title.localeCompare(b.title):state.sort==='quick'?(a.minutes??Infinity)-(b.minutes??Infinity):(ratingFor(b)??-1)-(ratingFor(a)??-1)||a.title.localeCompare(b.title));
     return arr;
   }
   function showToast(t) { let n=$('toast');n.textContent=t;n.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>n.classList.remove('show'),3000); }
   function card(r) {
-    const detailed=!!r.steps.length;
+    const detailed=!!r.steps.length && !r.draft;
     return `<button class="recipe-card" data-id="${esc(r.id)}" aria-label="Open ${esc(r.title)}">
       <div class="card-top"><span class="dish-art ${esc(r.type)}">${esc(r.emoji)}</span><span class="rating ${ratingFor(r)==null?'unrated':''}">${esc(ratingText(r))}</span></div>
       <div class="card-body"><div class="card-meta">${esc(r.cuisine)} · ${esc(r.type)}${r.type!=="Dessert"?" · "+esc((r.proteins&&r.proteins.length>1)?r.proteins.join(" + "):r.protein):""}</div><h3>${esc(r.title)}</h3></div>
-      <div class="card-bottom"><span class="card-time">◷ ${r.minutes} min <span class="card-full"> · ${detailed?'Full recipe':'Summary only'}</span></span><span class="card-cta">View recipe →</span></div>
+      <div class="card-bottom"><span class="card-time">◷ ${r.minutes>0?r.minutes+' min':'Time to confirm'} <span class="card-full"> · ${r.draft?'Draft':detailed?'Full recipe':'Summary only'}</span></span><span class="card-cta">View recipe →</span></div>
     </button>`;
   }
   function renderGrid() {
@@ -50,7 +50,7 @@
     $('emptyState').hidden=arr.length>0;
     $('resultCount').textContent=`${arr.length} shown`;
     const eligible=allValid();
-    $('recipeCount').textContent=`${eligible.filter(r=>r.type!=='Dessert').length} main recipes`;
+    $('recipeCount').textContent=`${eligible.filter(r=>r.type!=='Dessert'&&r.type!=='Side').length} main recipes${eligible.some(r=>r.type==='Side')?' · '+eligible.filter(r=>r.type==='Side').length+' side':''}`;
     $('fiveStarCount').textContent=`${eligible.filter(r=>ratingFor(r)===5).length} five-star favourites`;
   }
   function formatQty(n,unit) {
@@ -100,24 +100,25 @@
   function detail() {
     const r=DATA.find(v=>v.id===state.opened);if(!r)return;
     const fixed=!!r.fixedYield;
-    const f=state.servings/r.baseServings;
+    const f=r.draft?1:state.servings/r.baseServings;
     const full=!!r.steps.length;
     const contents=r.ingredients.length?
-      `<ul class="ing-list">${r.ingredients.map((line,i)=>`<li><label><input type="checkbox" aria-label="Tick ingredient ${i+1}"><span>${esc(fixed?line:scaleLine(line,f))}</span></label></li>`).join('')}</ul>`:
+      `<ul class="ing-list">${r.ingredients.map((line,i)=>`<li><label><input type="checkbox" aria-label="Tick ingredient ${i+1}"><span>${esc(fixed||r.draft?line:scaleLine(line,f))}</span></label></li>`).join('')}</ul>`:
       `<div class="missing-steps">${esc(r.outline||'Original ingredients not recovered.')}</div>`;
     const steps=full?`<ol class="steps">${r.steps.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>`:
       `<div class="info-box"><strong>Full recipe needs recovering</strong>The precise method and quantities have not yet been added for this recipe.</div>`;
     const ratingOptions=['','1','1.5','2','2.5','3','3.5','4','4.5','5'].map(s=>`<option value="${s}" ${(ratingFor(r)??'').toString()===s?'selected':''}>${s?s+'/5':'Unrated'}</option>`).join('');
     $('detailContent').innerHTML=`
-      <header class="detail-header"><div class="eyebrow dark">${esc(r.cuisine)} · ${esc(r.type)}${r.type!=="Dessert"?" · "+esc((r.proteins&&r.proteins.length>1)?r.proteins.join(" + "):r.protein):""}</div><h2 id="detailTitle">${esc(r.emoji)} ${esc(r.title)}</h2><div class="detail-byline"><span class="rating ${ratingFor(r)==null?'unrated':''}">${esc(ratingText(r))}</span><span>◷ ${r.minutes} minutes</span><span>· ${full?'Complete recipe':'Overview only'}</span></div>
+      <header class="detail-header"><div class="eyebrow dark">${esc(r.cuisine)} · ${esc(r.type)}${r.type!=="Dessert"?" · "+esc((r.proteins&&r.proteins.length>1)?r.proteins.join(" + "):r.protein):""}</div><h2 id="detailTitle">${esc(r.emoji)} ${esc(r.title)}</h2><div class="detail-byline"><span class="rating ${ratingFor(r)==null?'unrated':''}">${esc(ratingText(r))}</span><span>◷ ${r.minutes>0?r.minutes+' minutes':'Time to confirm'}</span><span>· ${r.draft?'Draft · quantities to confirm':full?'Complete recipe':'Overview only'}</span></div>
       <div class="rating-update"><label for="ratingEdit">Joint rating:</label><select id="ratingEdit" aria-label="Edit joint rating">${ratingOptions}</select><span class="mini-note">1 or 2 stars hides this dish from the book.</span></div>
-      <div class="detail-actions">${full && r.type!=="Dessert"?'<button class="button dark" id="addPlanBtn">Add to meal plan</button>':''}<button class="button" id="printBtn">Print recipe</button><button class="button" id="copyBtn">Copy recipe</button></div></header>
-      <section class="detail-section"><div class="section-minihead"><h3>Ingredients</h3>${fixed?'<span class="fixed-label">One 23cm pie · 8 slices</span>':(full?`<div class="serve-control" aria-label="Serving size">${[2,4,6].map(n=>`<button type="button" class="${state.servings===n?'active':''}" data-serving="${n}" aria-pressed="${state.servings===n}">${n}</button>`).join('')}</div>`:'<span class="fixed-label">Amounts to verify</span>')}</div>
-      ${contents}${full&&!fixed?`<p class="servings-info">Scaled from the original ${r.baseServings}-serving recipe. Cooking times, oven temperatures, tin sizes and ingredient cuts do not scale automatically. Adjust equipment as needed.</p>`:''}
+      <div class="detail-actions">${full && !r.draft && r.type!=="Dessert"?'<button class="button dark" id="addPlanBtn">Add to meal plan</button>':''}<button class="button" id="printBtn">Print recipe</button><button class="button" id="copyBtn">Copy recipe</button></div></header>
+      <section class="detail-section"><div class="section-minihead"><h3>Ingredients</h3>${r.draft?'<span class="fixed-label">Quantities to confirm</span>':fixed?'<span class="fixed-label">One 23cm pie · 8 slices</span>':(full?`<div class="serve-control" aria-label="Serving size">${[2,4,6].map(n=>`<button type="button" class="${state.servings===n?'active':''}" data-serving="${n}" aria-pressed="${state.servings===n}">${n}</button>`).join('')}</div>`:'<span class="fixed-label">Amounts to verify</span>')}</div>
+      ${contents}${full&&!fixed&&!r.draft?`<p class="servings-info">Scaled from the original ${r.baseServings}-serving recipe. Cooking times, oven temperatures, tin sizes and ingredient cuts do not scale automatically. Adjust equipment as needed.</p>`:''}
       </section>
       <section class="detail-section"><h3>Method</h3>${steps}</section>
+      ${r.servingSuggestion?`<section class="detail-section"><h3>Optional serving idea</h3><p class="detail-note">${esc(r.servingSuggestion)}</p></section>`:''}
 
-      <section class="detail-section"><h3>Nutrition per serving</h3><div id="nutritionGrid">${r.nutrition?nutrientTable(selectedNutrition(r),'Estimated per-serving nutrition'):`<div class="info-box">Nutrition needs the original recipe quantities. We'll calculate it when those have been restored.</div>`}</div><p class="mini-note">Indicative only. Calculated from typical raw ingredient values and assumed edible weights; brands, oil use and cooking losses change the result. UK carbohydrates are shown separately from fibre. Ticking an accompaniment below updates the five nutrition boxes above. The base recipe is unchanged.</p></section>
+      <section class="detail-section"><h3>Nutrition per serving</h3><div id="nutritionGrid">${r.nutrition?nutrientTable(selectedNutrition(r),'Estimated per-serving nutrition'):`<div class="info-box">Nutrition is not available until ingredient quantities and serving yield have been confirmed.</div>`}</div><p class="mini-note">Indicative only. Calculated from typical raw ingredient values and assumed edible weights; brands, oil use and cooking losses change the result. UK carbohydrates are shown separately from fibre. Ticking an accompaniment below updates the five nutrition boxes above. The base recipe is unchanged.</p></section>
       ${r.extras.length?`<section class="detail-section"><h3>Make it your own</h3><p class="mini-note">Extra additions, usually for Tom's higher-fat keto plate. Tick to see their additional nutrition per serving. These are <strong>extra</strong> portions on top of the base recipe.</p><div class="extra-list">${r.extras.map(k=>`<label class="extra-row"><input type="checkbox" data-extra="${k}" ${state.extras.includes(k)?'checked':''}><span class="extra-name">${esc(EXTRAS[k].label)}</span><small>+${EXTRAS[k].n.kcal} kcal</small></label>`).join('')}</div><div id="extraTotals">${nutrientWithExtras(r)}</div></section>`:''}
 
       `;
@@ -135,15 +136,15 @@
       if(r.nutrition) $('nutritionGrid').innerHTML=nutrientTable(selectedNutrition(r),'Nutrition including selected accompaniments');
     }));
     const planButton=$('addPlanBtn');
-    if(full && r.type!=='Dessert' && planButton) planButton.addEventListener('click',()=>{
+    if(full && !r.draft && r.type!=='Dessert' && planButton) planButton.addEventListener('click',()=>{
       document.dispatchEvent(new CustomEvent('ourKitchen:addRecipe',{detail:{id:r.id,servings:state.servings}}));
       closeDetail();
     });
     $('printBtn').addEventListener('click',()=>window.print());
     $('copyBtn').addEventListener('click',()=>{
-      const ingredients=r.ingredients.length?r.ingredients.map(v=>'• '+(fixed?v:scaleLine(v,f))).join('\n'):'Full ingredients not yet recovered';
+      const ingredients=r.ingredients.length?r.ingredients.map(v=>'• '+(fixed||r.draft?v:scaleLine(v,f))).join('\n'):'Full ingredients not yet recovered';
       const method=r.steps.length?r.steps.map((s,i)=>`${i+1}. ${s}`).join('\n'):'Full method not yet recovered';
-      const info=`${r.title}\n${fixed?'One pie, 8 slices':state.servings+' servings'} | ${r.minutes} minutes | ${ratingText(r)}\n\nINGREDIENTS\n${ingredients}\n\nMETHOD\n${method}\n\nNutrition is an estimate only.`;
+      const info=`${r.title}\n${r.draft?'Draft · quantities and servings to confirm':fixed?'One pie, 8 slices':state.servings+' servings'} | ${r.minutes>0?r.minutes+' minutes':'Time to confirm'} | ${ratingText(r)}\n\nINGREDIENTS\n${ingredients}\n\nMETHOD\n${method}${r.servingSuggestion?'\n\nOPTIONAL SERVING IDEA\n'+r.servingSuggestion:''}\n\n${r.nutrition?'Nutrition is an estimate only.':'Nutrition not calculated: quantities and yield to confirm.'}`;
       if(navigator.clipboard?.writeText){navigator.clipboard.writeText(info).then(()=>showToast('Recipe copied.'),()=>fallbackCopy(info));}else fallbackCopy(info);
     });
   }

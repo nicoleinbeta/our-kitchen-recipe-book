@@ -78,7 +78,7 @@
   function status(s){$('plannerStatus').textContent=s}
   function save(){try{localStorage.setItem(PKEY,JSON.stringify(plan));localStorage.setItem(HKEY,JSON.stringify(have))}catch(_){status('Browser storage unavailable: copy your shopping list before leaving.')}}
   function rating(r){let old=read(RKEY,{});return Object.prototype.hasOwnProperty.call(old,r.id)?old[r.id]:r.rating}
-  function eligible(r){const score=rating(r);return r.type!=='Dessert'&&r.ingredients.length>0&&r.steps.length>0&&(score==null||score>2)}
+  function eligible(r){const score=rating(r);return r.type!=='Dessert'&&!r.draft&&r.plannerReady!==false&&r.ingredients.length>0&&r.steps.length>0&&(score==null||score>2)}
   function available(){return DATA.filter(eligible)}
   function number(v){v=String(v).trim();if(FR[v]!=null)return FR[v];const m=v.match(/^(\d+(?:\.\d+)?)([¼½¾])$/);return m?Number(m[1])+FR[m[2]]:Number(v)}
   function quantity(s){

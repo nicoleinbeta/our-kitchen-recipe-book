@@ -46,12 +46,18 @@ The **Smart recipe matches** panel uses simple ingredient overlap, ratings and p
 
 - **Three-Meat Smoky Chipotle Chilli** (R24): rated 4/5, four servings, 55 minutes. Uses beef mince, rump/sirloin and smoked bacon lardons, with kidney beans, mushrooms, chipotle and dark chocolate. Available in both Beef and Pork filters, and in the meal planner. Cheddar and sour cream are optional, separately calculated toppings. The estimated 415 kcal per serving is for the base chilli only, and varies with cuts, lardons, oil and brands.
 
+## New ratings and draft stuffing
+
+- **Jack Daniel's caramel apple pie** (D01): **4/5**. Original filling unchanged apart from naming the whisky used. Optional untested whisky cream is listed separately and excluded from nutrition.
+- **Chai-spiced apple pie** (D02): **4.5/5**.
+- **Cumberland, chipolata & beef stuffing** (S01): unrated draft under Side dishes. Cooking method included, but ingredient quantities, serving yield and timing are unconfirmed. Not yet enabled for the meal planner/shopping list, and no nutrition has been invented.
+
 ## What is included
 
-- 18 developed main dishes rated above 2 (or not yet rated), plus two Thanksgiving apple pies.
+- 19 main dishes, two rated Thanksgiving apple pies and one draft stuffing side.
 - The five dishes rated exactly 1 or 2 are excluded from the shipped dataset, not merely hidden with CSS.
 - The 2.5-rated chipotle beef bowls remain included with their lower rating. Change this rule if you want to exclude anything below 3.
-- 13 full recipes, including two pies, from saved original recipe files.
+- 14 quantified recipes, including two pies. The stuffing has a method but needs quantities and yield.
 - Seven earlier recipes are summary-only because complete original ingredient amounts/instructions could not be verified. They are clearly marked and have no invented nutrition facts.
 - Serving-size controls for complete savoury recipes (2, 4 or 6); full-sized pies are kept at their original eight-slice tin yield.
 - Per-serving estimated calories, protein, carbohydrates, fat and fibre where quantities were available.

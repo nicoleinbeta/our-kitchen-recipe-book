@@ -715,9 +715,59 @@ const RECIPE_DATA = [
     }
   },
   {
-    "id": "D01",
-    "title": "Bourbon caramel apple pie",
+    "id": "S01",
+    "title": "Cumberland, chipolata & beef stuffing",
     "rating": null,
+    "cuisine": "British-style",
+    "type": "Side",
+    "baseServings": null,
+    "minutes": null,
+    "emoji": "🍞",
+    "protein": "Pork",
+    "proteins": [
+      "Pork",
+      "Beef"
+    ],
+    "region": "Northern Europe",
+    "tags": [
+      "stuffing",
+      "Cumberland sausage",
+      "chipolata",
+      "breadcrumbs",
+      "beef mince",
+      "Thanksgiving"
+    ],
+    "draft": true,
+    "plannerReady": false,
+    "extras": [],
+    "ingredients": [
+      "Dried breadcrumbs made from thick-sliced bread (quantity to confirm)",
+      "Cumberland sausages, casings removed (quantity to confirm)",
+      "Chipolata sausages, casings removed (quantity to confirm)",
+      "Beef mince (quantity to confirm)",
+      "Onions, finely chopped (quantity to confirm)",
+      "Carrots, finely diced (quantity to confirm)",
+      "Celery, finely diced (quantity to confirm)",
+      "Fresh rosemary, finely chopped (quantity to confirm)",
+      "Garlic, minced (quantity to confirm)",
+      "Fresh thyme, chopped (quantity to confirm)",
+      "Chicken stock, enough to moisten the breadcrumbs",
+      "Salt and black pepper, to taste"
+    ],
+    "steps": [
+      "Prepare dry breadcrumbs from thick-cut bread in advance. The traditional approach takes several days, potentially a week. Alternatively, dry bread in a low oven and cool before crumbing. Do not use mouldy bread.",
+      "Remove the Cumberland and chipolata sausages from their casings and crumble or mince the meat. Brown the sausage meat and beef mince in a frying pan until fully cooked. Set aside.",
+      "Fry the finely chopped onions, carrots and celery until softened and golden. Add the garlic, rosemary and thyme and cook briefly until fragrant.",
+      "Add the cooked sausage meat and beef mince to the vegetables. Fry together briefly to combine the flavours.",
+      "Mix in the dry breadcrumbs, then add chicken stock gradually until they are softened and moist but not soggy. Season to taste with salt and black pepper.",
+      "Transfer to an ovenproof dish and bake briefly to warm and lightly crisp the top, making sure the centre is piping hot before serving."
+    ],
+    "nutrition": null
+  },
+  {
+    "id": "D01",
+    "title": "Jack Daniel's caramel apple pie",
+    "rating": 4,
     "cuisine": "Dessert",
     "type": "Dessert",
     "baseServings": 8,
@@ -728,9 +778,9 @@ const RECIPE_DATA = [
       "** about 1.5kg apples",
       "2 sheets ready-rolled shortcrust pastry",
       "150g caster sugar",
-      "60g butter",
+      "60g unsalted butter",
       "120ml double cream",
-      "2–3 tbsp bourbon",
+      "2–3 tbsp Jack Daniel's Tennessee whiskey",
       "30g cornflour",
       "1 tbsp lemon juice",
       "1 tsp cinnamon",
@@ -738,7 +788,7 @@ const RECIPE_DATA = [
       "1 beaten egg for pastry wash (shared with second pie)."
     ],
     "steps": [
-      "Caramel: Gently melt the sugar in a heavy saucepan until deep amber, carefully whisk in butter, then cream. It will bubble vigorously. Once smooth and slightly cooled, stir in bourbon and salt. Hot caramel can burn, so keep hands clear and add the cream gradually.",
+      "Caramel: Gently melt the sugar in a heavy saucepan until deep amber, carefully whisk in butter, then cream. It will bubble vigorously. Once smooth and slightly cooled, stir in Jack Daniel's and salt. Hot caramel can burn, so keep hands clear and add the cream gradually.",
       "Toss sliced apples with cinnamon, cornflour and lemon, then fold in the cooled caramel.",
       "Line a 23cm pie tin with one pastry sheet, add the filling and make a lattice with the second. Brush exposed pastry with egg.",
       "Bake on a preheated baking tray at 190°C fan for about 50–65 minutes, shielding the edges with foil if browning too quickly, until the filling is actively bubbling and pastry is golden. Cool for at least 3 hours for clean slices."
@@ -752,12 +802,13 @@ const RECIPE_DATA = [
       "fibre": 5.5
     },
     "protein": "No main protein",
-    "region": "North America"
+    "region": "North America",
+    "servingSuggestion": "For a stronger whisky flavour, optionally serve with whisky cream: lightly whip 150ml cold double cream with 1–2 tsp Jack Daniel's and 1 tsp icing sugar until soft peaks form. Serve separately. This is an optional, untested variation and is not included in the pie's nutritional estimate."
   },
   {
     "id": "D02",
     "title": "Chai-spiced apple pie with crumble topping",
-    "rating": null,
+    "rating": 4.5,
     "cuisine": "Dessert",
     "type": "Dessert",
     "baseServings": 8,
@@ -776,7 +827,7 @@ const RECIPE_DATA = [
       "¼ tsp nutmeg",
       "tiny pinch cloves",
       "optional 1 tsp vanilla.",
-      "Crumble: ** 100g plain flour, 75g cold butter, 70g light brown sugar and optional 50g chopped pecans."
+      "Crumble: ** 100g plain flour, 75g cold unsalted butter, 70g light brown sugar and optional 50g chopped pecans."
     ],
     "steps": [
       "Toss sliced apples with brown sugar, cornflour, lemon juice and chai spices.",
