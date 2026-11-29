@@ -50,14 +50,14 @@ The **Smart recipe matches** panel uses simple ingredient overlap, ratings and p
 
 - **Jack Daniel's caramel apple pie** (D01): **4/5**. Original filling unchanged apart from naming the whisky used. Optional untested whisky cream is listed separately and excluded from nutrition.
 - **Chai-spiced apple pie** (D02): **4.5/5**.
-- **Cumberland, chipolata & beef stuffing** (S01): unrated draft under Side dishes. Cooking method included, but ingredient quantities, serving yield and timing are unconfirmed. Not yet enabled for the meal planner/shopping list, and no nutrition has been invented.
+- **Cumberland, chipolata & beef stuffing** (S01): unrated, estimated six-serving bread-forward reconstruction, with 200g coarse dried breadcrumbs, 100g Cumberland sausage, 100g chipolata and 50g beef mince. Includes a full method, scalable ingredients and meal planner/shopping list support. The indicative nutrition is about 250 kcal per serving (excluding optional oil). The original recipe had no quantities, so adjust and confirm after cooking.
 
 ## What is included
 
-- 19 main dishes, two rated Thanksgiving apple pies and one draft stuffing side.
+- 19 main dishes, two rated Thanksgiving apple pies and one reconstructed stuffing side.
 - The five dishes rated exactly 1 or 2 are excluded from the shipped dataset, not merely hidden with CSS.
 - The 2.5-rated chipotle beef bowls remain included with their lower rating. Change this rule if you want to exclude anything below 3.
-- 14 quantified recipes, including two pies. The stuffing has a method but needs quantities and yield.
+- 15 quantified recipes, including two pies and the estimated stuffing.
 - Seven earlier recipes are summary-only because complete original ingredient amounts/instructions could not be verified. They are clearly marked and have no invented nutrition facts.
 - Serving-size controls for complete savoury recipes (2, 4 or 6); full-sized pies are kept at their original eight-slice tin yield.
 - Per-serving estimated calories, protein, carbohydrates, fat and fibre where quantities were available.

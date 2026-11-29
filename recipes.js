@@ -720,8 +720,8 @@ const RECIPE_DATA = [
     "rating": null,
     "cuisine": "British-style",
     "type": "Side",
-    "baseServings": null,
-    "minutes": null,
+    "baseServings": 6,
+    "minutes": 60,
     "emoji": "🍞",
     "protein": "Pork",
     "proteins": [
@@ -737,32 +737,41 @@ const RECIPE_DATA = [
       "beef mince",
       "Thanksgiving"
     ],
-    "draft": true,
-    "plannerReady": false,
+    "draft": false,
+    "plannerReady": true,
     "extras": [],
     "ingredients": [
-      "Dried breadcrumbs made from thick-sliced bread (quantity to confirm)",
-      "Cumberland sausages, casings removed (quantity to confirm)",
-      "Chipolata sausages, casings removed (quantity to confirm)",
-      "Beef mince (quantity to confirm)",
-      "Onions, finely chopped (quantity to confirm)",
-      "Carrots, finely diced (quantity to confirm)",
-      "Celery, finely diced (quantity to confirm)",
-      "Fresh rosemary, finely chopped (quantity to confirm)",
-      "Garlic, minced (quantity to confirm)",
-      "Fresh thyme, chopped (quantity to confirm)",
-      "Chicken stock, enough to moisten the breadcrumbs",
+      "200g coarse dried breadcrumbs made from thick-cut white bread",
+      "100g Cumberland sausage meat, casings removed",
+      "100g chipolata sausage meat, casings removed",
+      "50g lean beef mince",
+      "1 medium onion, finely diced",
+      "1 medium carrot, finely diced",
+      "2 celery sticks, finely diced",
+      "2 garlic cloves, finely minced",
+      "1 tsp finely chopped fresh rosemary",
+      "2 tsp fresh thyme leaves",
+      "250–350ml chicken stock, added gradually",
+      "Optional: 1 tbsp olive oil, only if the pan is dry",
       "Salt and black pepper, to taste"
     ],
     "steps": [
-      "Prepare dry breadcrumbs from thick-cut bread in advance. The traditional approach takes several days, potentially a week. Alternatively, dry bread in a low oven and cool before crumbing. Do not use mouldy bread.",
-      "Remove the Cumberland and chipolata sausages from their casings and crumble or mince the meat. Brown the sausage meat and beef mince in a frying pan until fully cooked. Set aside.",
-      "Fry the finely chopped onions, carrots and celery until softened and golden. Add the garlic, rosemary and thyme and cook briefly until fragrant.",
-      "Add the cooked sausage meat and beef mince to the vegetables. Fry together briefly to combine the flavours.",
-      "Mix in the dry breadcrumbs, then add chicken stock gradually until they are softened and moist but not soggy. Season to taste with salt and black pepper.",
-      "Transfer to an ovenproof dish and bake briefly to warm and lightly crisp the top, making sure the centre is piping hot before serving."
+      "Prepare 200g coarse dried breadcrumbs from thick-cut white bread. Air-dry bread for a few days, or spread torn bread on a tray and dry at 110°C fan for 20–30 minutes until crisp but not browned. Cool, then pulse to coarse crumbs rather than powder. Weigh 200g dried crumbs. Do not use mouldy bread.",
+      "Preheat the oven to 180°C fan. Remove the sausage casings. Brown both sausage meats and the beef mince together in a large frying pan for 8–10 minutes, breaking them into small pieces until cooked through. Transfer to a bowl, leaving a little fat in the pan.",
+      "Fry the onion, carrot and celery in the same pan for 8–10 minutes until soft and lightly golden. Add a splash of olive oil only if needed. Add garlic, rosemary and thyme for the final minute.",
+      "Return the cooked meat to the softened vegetables and fry together for 1–2 minutes.",
+      "Fold in the coarse breadcrumbs. Add 250ml hot chicken stock, stir thoroughly and rest 2 minutes for the bread to absorb it. Add up to another 100ml stock gradually until the mixture is soft and very moist, with distinct bits of meat and vegetables, but not swimming in liquid. Season carefully, allowing for the saltiness of the sausages and stock.",
+      "Spoon into a lightly greased medium baking dish without pressing down. Cover loosely with foil and bake for 15 minutes, then uncover for 5–10 minutes to give a lightly crisp surface while keeping the interior soft. Serve piping hot."
     ],
-    "nutrition": null
+    "nutrition": {
+      "kcal": 250,
+      "protein": 11.5,
+      "carbs": 28,
+      "fat": 9.5,
+      "fibre": 2.5
+    },
+    "estimated": true,
+    "recipeNote": "Reconstructed from the Thanksgiving version and scaled to six side servings. Quantities are estimates for a soft, bread-forward stuffing with small pieces of meat; adjust the stock by feel, and refine after cooking."
   },
   {
     "id": "D01",

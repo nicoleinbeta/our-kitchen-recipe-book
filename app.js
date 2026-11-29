@@ -115,6 +115,7 @@
       <section class="detail-section"><div class="section-minihead"><h3>Ingredients</h3>${r.draft?'<span class="fixed-label">Quantities to confirm</span>':fixed?'<span class="fixed-label">One 23cm pie · 8 slices</span>':(full?`<div class="serve-control" aria-label="Serving size">${[2,4,6].map(n=>`<button type="button" class="${state.servings===n?'active':''}" data-serving="${n}" aria-pressed="${state.servings===n}">${n}</button>`).join('')}</div>`:'<span class="fixed-label">Amounts to verify</span>')}</div>
       ${contents}${full&&!fixed&&!r.draft?`<p class="servings-info">Scaled from the original ${r.baseServings}-serving recipe. Cooking times, oven temperatures, tin sizes and ingredient cuts do not scale automatically. Adjust equipment as needed.</p>`:''}
       </section>
+      ${r.recipeNote?`<p class="mini-note">${esc(r.recipeNote)}</p>`:''}
       <section class="detail-section"><h3>Method</h3>${steps}</section>
       ${r.servingSuggestion?`<section class="detail-section"><h3>Optional serving idea</h3><p class="detail-note">${esc(r.servingSuggestion)}</p></section>`:''}
 
@@ -144,12 +145,12 @@
     $('copyBtn').addEventListener('click',()=>{
       const ingredients=r.ingredients.length?r.ingredients.map(v=>'• '+(fixed||r.draft?v:scaleLine(v,f))).join('\n'):'Full ingredients not yet recovered';
       const method=r.steps.length?r.steps.map((s,i)=>`${i+1}. ${s}`).join('\n'):'Full method not yet recovered';
-      const info=`${r.title}\n${r.draft?'Draft · quantities and servings to confirm':fixed?'One pie, 8 slices':state.servings+' servings'} | ${r.minutes>0?r.minutes+' minutes':'Time to confirm'} | ${ratingText(r)}\n\nINGREDIENTS\n${ingredients}\n\nMETHOD\n${method}${r.servingSuggestion?'\n\nOPTIONAL SERVING IDEA\n'+r.servingSuggestion:''}\n\n${r.nutrition?'Nutrition is an estimate only.':'Nutrition not calculated: quantities and yield to confirm.'}`;
+      const info=`${r.title}\n${r.draft?'Draft · quantities and servings to confirm':fixed?'One pie, 8 slices':state.servings+' servings'} | ${r.minutes>0?r.minutes+' minutes':'Time to confirm'} | ${ratingText(r)}\n\nINGREDIENTS\n${ingredients}\n\nMETHOD\n${method}${r.servingSuggestion?'\n\nOPTIONAL SERVING IDEA\n'+r.servingSuggestion:''}${r.recipeNote?'\n\nRECIPE NOTE\n'+r.recipeNote:''}\n\n${r.nutrition?'Nutrition is an estimate only.':'Nutrition not calculated: quantities and yield to confirm.'}`;
       if(navigator.clipboard?.writeText){navigator.clipboard.writeText(info).then(()=>showToast('Recipe copied.'),()=>fallbackCopy(info));}else fallbackCopy(info);
     });
   }
   function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try {document.execCommand('copy');showToast('Recipe copied.');}catch(_){showToast('Copy unavailable in this browser.');}a.remove();}
-  function openDetail(id) { const r=DATA.find(x=>x.id===id);if(!r)return;state.opened=id;state.servings=r.baseServings===1?2:r.baseServings===4?4:2;state.extras=[];detail();$('modalBackdrop').hidden=false;document.body.style.overflow='hidden';$('closeDetail').focus(); }
+  function openDetail(id) { const r=DATA.find(x=>x.id===id);if(!r)return;state.opened=id;state.servings=[2,4,6].includes(r.baseServings)?r.baseServings:2;state.extras=[];detail();$('modalBackdrop').hidden=false;document.body.style.overflow='hidden';$('closeDetail').focus(); }
   function closeDetail(){ $('modalBackdrop').hidden=true;state.opened=null;document.body.style.overflow=''; }
   $('recipeGrid').addEventListener('click',e=>{const card=e.target.closest('[data-id]');if(card)openDetail(card.dataset.id);});
   $('closeDetail').addEventListener('click',closeDetail);
