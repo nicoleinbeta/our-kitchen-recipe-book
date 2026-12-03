@@ -64,9 +64,13 @@ The **Smart recipe matches** panel uses simple ingredient overlap, ratings and p
 
 Ten source-linked recipes were added on 29 November 2026, credited to Dishoom, Sarah's Vegan Kitchen, Purple Carrot, The Tofoo Co, Kitchen Sanctuary, The Simple Veganista, Jim Lahey/Mark Bittman, Epicurious/Bon Appétit, Love and Lemons and Sophisticated Gourmet. Source links appear in recipe details and copied recipes. Entries are unrated; liked links are not automatically five-star tested dishes. Steps are paraphrased. Purple Carrot's public listing omits quantities, so its tacos remain a draft without shopping. Dishoom's dressing components came from POT GANG's Dishoom-attributed recipe. The old Mark Bittman URL was inaccessible; the official Bittman Project version was used. Baking entries have fixed yields and are not dinner-planner recipes. External nutrition totals are left uncalculated.
 
+## Soup rotation trial (3 December 2026)
+
+- **Creamy Chicken, Mushroom & Spinach Soup (Herb-Enhanced)** (R32): separate four-serving, 40-minute soup variation. The simpler rice-free soup tested on 3 December was rated approximately **3–3.5/5**, recorded as **3.5/5** for this entry. New herb and umami changes are **not yet tested**. Thyme and sage are added with the garlic and deeply browned mushrooms, the bay leaf with the stock, with nutmeg and lemon to finish. Tom's optional umami enhancement is 1–2 tsp white miso and, if desired, 5–10g dried porcini. The `rotationCandidate` flag puts this entry into **Regular rotation** until rated again, without upgrading the score. The separate original chicken, mushroom & wild rice soup (R04), rated **5/5**, remains untouched.
+
 ## What is included
 
-- 25 main dishes and soups, two rated Thanksgiving apple pies, three side dishes and four baking recipes.
+- 26 main dishes and soups, two rated Thanksgiving apple pies, three side dishes and four baking recipes.
 - The five dishes rated exactly 1 or 2 are excluded from the shipped dataset, not merely hidden with CSS.
 - The 2.5-rated chipotle beef bowls remain included with their lower rating. Change this rule if you want to exclude anything below 3.
 - 17 recipes with ingredient quantities, including two pies, the estimated stuffing and coriander rice. The flank steak marinade has amounts, but no verified nutrition because most is discarded.

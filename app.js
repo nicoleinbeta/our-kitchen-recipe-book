@@ -25,7 +25,7 @@
     return html + '</p></section>';
   }
   function ratingFor(r) { return Object.prototype.hasOwnProperty.call(storedRatings,r.id) ? storedRatings[r.id] : r.rating; }
-  function groupFor(r) { const s=ratingFor(r); return s===null||s===undefined?'unrated':s>=4.5?'favourite':s>=4?'rotation':'improve'; }
+  function groupFor(r) { const s=ratingFor(r); return s===null||s===undefined?'unrated':s>=4.5?'favourite':s>=4||(r.rotationCandidate && !Object.prototype.hasOwnProperty.call(storedRatings,r.id))?'rotation':'improve'; }
   function qualifying(r) { const s=ratingFor(r); return s==null || s>2; }
   function ratingText(r) { let v=ratingFor(r); return v==null?'Unrated':`${v}/5 ★`; }
   function allValid() { return DATA.filter(qualifying); }
@@ -47,7 +47,7 @@
     return `<button class="recipe-card" data-id="${esc(r.id)}" aria-label="Open ${esc(r.title)}">
       <div class="card-top"><span class="dish-art ${esc(r.type)}">${esc(r.emoji)}</span><span class="rating ${ratingFor(r)==null?'unrated':''}">${esc(ratingText(r))}</span></div>
       <div class="card-body"><div class="card-meta">${esc(r.cuisine)} · ${esc(r.type)}${r.type!=="Dessert"?" · "+esc((r.proteins&&r.proteins.length>1)?r.proteins.join(" + "):r.protein):""}</div><h3>${esc(r.title)}</h3></div>
-      <div class="card-bottom"><span class="card-time">◷ ${esc(r.timeLabel||(r.minutes>0?r.minutes+' min':'Time to confirm'))} <span class="card-full"> · ${r.draft?'Draft':detailed?'Full recipe':'Summary only'}</span></span><span class="card-cta">View recipe →</span></div>
+      <div class="card-bottom"><span class="card-time">◷ ${esc(r.timeLabel||(r.minutes>0?r.minutes+' min':'Time to confirm'))} <span class="card-full"> · ${r.rotationCandidate?'Retest in rotation':r.draft?'Draft':detailed?'Full recipe':'Summary only'}</span></span><span class="card-cta">View recipe →</span></div>
     </button>`;
   }
   function renderGrid() {
