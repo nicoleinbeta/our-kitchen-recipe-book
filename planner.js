@@ -33,6 +33,7 @@
     [/tenderstem broccoli/i,'broccoli','Tenderstem broccoli','Fresh vegetables & herbs'],
     [/aubergines?/i,'aubergine','Aubergine','Fresh vegetables & herbs'],
     [/\bblack pepper\b|\bsalt\b/i,'salt-pepper','Salt & pepper','Herbs & spices'],
+    [/\bwhite pepper\b/i,'white-pepper','White pepper','Herbs & spices'],
     [/\bpeppers?\b/i,'peppers','Peppers','Fresh vegetables & herbs'],
     [/romaine lettuce/i,'lettuce','Romaine lettuce','Fresh vegetables & herbs'],
     [/watercress|salad leaves/i,'salad-leaves','Salad leaves','Fresh vegetables & herbs'],
@@ -93,7 +94,6 @@
     [/chilli flakes|chilli powder/i,'chilli','Chilli flakes or powder','Herbs & spices'],
     [/pine nuts/i,'pine-nuts','Pine nuts','Cupboard'],
     [/cornflour/i,'cornflour','Cornflour','Cupboard'],
-    [/\bwhite pepper\b/i,'white-pepper','White pepper','Herbs & spices'],
     [/sesame seeds/i,'sesame-seeds','Sesame seeds','Cupboard'],
     [/salt|black pepper/i,'salt-pepper','Salt & pepper','Herbs & spices']
   ];
