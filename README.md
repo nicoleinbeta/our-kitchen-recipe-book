@@ -25,6 +25,12 @@ To enable GitHub Pages from an authenticated browser:
 
 Changes to the committed recipe source on `main` will publish automatically after Pages has been enabled. Rating overrides remain local to each device/browser, not in GitHub.
 
+## Dietary search and filters (14 December 2026)
+
+Recipes now carry an explicit `diets` list, with searchable labels **Vegan**, **Vegetarian** and **Keto-friendly**, a dedicated dietary dropdown and compact recipe-card/detail labels. Vegan items appear under the vegetarian filter too. This is based on their documented base ingredients, not a nutritional certification. Vegetarian and vegan labels can depend on the product selected (especially stock and prepared ingredients). The spicy parsnip and sweet potato soup is vegan/vegetarian with **vegetable stock only**, not the chicken-stock alternative; the recipe detail explains this. Keto-friendly is deliberately conservative and does not guarantee a particular daily carbohydrate limit. Check product labels and sides; modifications are not classified as part of the original recipe.
+
+The Korean-style **beef** rice bowl R34 now records the **one cup of dry jasmine rice actually measured** instead of an unverified 165g. Follow the rice packet's own cup-to-water directions. The shopping list represents this as a cup, not an invented gram conversion; nutrition cannot be precise until the specific measuring-cup size is known.
+
 ## Search and filtering
 
 Use the **Main protein** and **Cuisine region** dropdowns to filter recipes. Options are provided in the HTML and refreshed from the data when JavaScript starts. The dropdowns can be combined with meal type, favourites and keyword search. Keyword search also matches specific cuisine names and ingredients. Use **Reset filters** to return to the full collection.

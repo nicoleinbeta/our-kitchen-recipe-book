@@ -124,6 +124,8 @@
       const u=m[3].toLowerCase(), factor=u==='kg'||u.startsWith('lit')?1000:u==='tbsp'?15:u==='tsp'?5:1;
       return {min:number(m[1])*factor,max:number(m[2]||m[1])*factor,unit:['ml','tsp','tbsp'].includes(u)||u.startsWith('lit')?'ml':'g'};
     }
+    m=s.match(/^(\d+(?:\.\d+)?[¼½¾]?|[¼½¾])\s+cups?\b/i);
+    if(m)return {min:number(m[1]),max:number(m[1]),unit:'cups'};
     m=s.match(/^(\d+(?:\.\d+)?[¼½¾]?|[¼½¾])(?:\s*[–-]\s*(\d+(?:\.\d+)?[¼½¾]?|[¼½¾]))?/);
     if(m)return {min:number(m[1]),max:number(m[2]||m[1]),unit:/garlic cloves?/i.test(s)?'cloves':/rosemary sprigs?/i.test(s)?'sprigs':/fillets?/i.test(s)?'fillets':/steaks?/i.test(s)?'steaks':'items'};
     return {min:0,max:0,unit:'as needed'};
@@ -141,7 +143,7 @@
   function amount(x){
     if(x.unit==='as needed')return 'As needed';
     const a=fmt(x.min),b=fmt(x.max);
-    const u=x.unit==='items'?'':x.unit==='g'?' g':x.unit==='ml'?' ml':' '+x.unit;
+    const u=x.unit==='items'?'':x.unit==='g'?' g':x.unit==='ml'?' ml':x.unit==='cups'?(Math.abs(x.min-1)<0.001?' cup':' cups'):' '+x.unit;
     let result=a+(Math.abs(x.max-x.min)>0.001?'–'+b:'')+u;
     if(x.key==='tinned-tomatoes'&&x.unit==='g'&&x.min===x.max)result+=' (buy '+Math.ceil(x.min/400)+' × 400 g tins)';
     if(x.unit==='items'&&x.min===x.max&&x.min!==Math.ceil(x.min))result+=' (buy '+Math.ceil(x.min)+')';

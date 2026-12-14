@@ -17,7 +17,8 @@ const RECIPE_DATA = [
     "outline": "Chicken thighs, egg, rice, garlic, spring onions, soy and sesame.",
     "nutrition": null,
     "protein": "Chicken",
-    "region": "East & Southeast Asia"
+    "region": "East & Southeast Asia",
+    "diets": []
   },
   {
     "id": "R02",
@@ -36,7 +37,8 @@ const RECIPE_DATA = [
     "outline": "Rigatoni, meatballs, tomato, basil and burrata.",
     "nutrition": null,
     "protein": "Beef",
-    "region": "Mediterranean & Southern Europe"
+    "region": "Mediterranean & Southern Europe",
+    "diets": []
   },
   {
     "id": "R03",
@@ -58,7 +60,8 @@ const RECIPE_DATA = [
     "region": "Northern Europe",
     "tags": [
       "bacon"
-    ]
+    ],
+    "diets": []
   },
   {
     "id": "R04",
@@ -78,7 +81,8 @@ const RECIPE_DATA = [
     "outline": "Chicken thighs, mushrooms, wild rice, cream and stock.",
     "nutrition": null,
     "protein": "Chicken",
-    "region": "North America"
+    "region": "North America",
+    "diets": []
   },
   {
     "id": "R32",
@@ -136,7 +140,10 @@ const RECIPE_DATA = [
     ],
     "nutrition": null,
     "nutritionNote": "Nutrition has not been calculated for this herb-enhanced variation. The chicken, cream and stock amounts vary, and the miso/porcini are optional.",
-    "recipeNote": "ROTATION / RETEST. Rating 3.5/5 reflects the simpler chicken, mushroom and spinach soup eaten 3 December 2026, BEFORE the proposed changes. To improve it, add thyme and sage when cooking the garlic and browned mushrooms, a bay leaf to the stock and lemon plus a tiny pinch of nutmeg near the end. Tom also suggested a bigger umami note: deeper mushroom browning and optional white miso (or porcini) are untested possibilities. This version is in Regular rotation for retesting; do not increase its rating until it is tasted. The separately rated 5/5 chicken, mushroom & wild rice soup (R04) is unchanged."
+    "recipeNote": "ROTATION / RETEST. Rating 3.5/5 reflects the simpler chicken, mushroom and spinach soup eaten 3 December 2026, BEFORE the proposed changes. To improve it, add thyme and sage when cooking the garlic and browned mushrooms, a bay leaf to the stock and lemon plus a tiny pinch of nutmeg near the end. Tom also suggested a bigger umami note: deeper mushroom browning and optional white miso (or porcini) are untested possibilities. This version is in Regular rotation for retesting; do not increase its rating until it is tasted. The separately rated 5/5 chicken, mushroom & wild rice soup (R04) is unchanged.",
+    "diets": [
+      "keto-friendly"
+    ]
   },
   {
     "id": "R05",
@@ -158,7 +165,8 @@ const RECIPE_DATA = [
     "region": "Mediterranean & Southern Europe",
     "tags": [
       "sausage"
-    ]
+    ],
+    "diets": []
   },
   {
     "id": "R06",
@@ -178,7 +186,10 @@ const RECIPE_DATA = [
     "outline": "Chicken, lemon, dill, thyme and courgette noodles in broth.",
     "nutrition": null,
     "protein": "Chicken",
-    "region": "Mediterranean & Southern Europe"
+    "region": "Mediterranean & Southern Europe",
+    "diets": [
+      "keto-friendly"
+    ]
   },
   {
     "id": "R07",
@@ -200,7 +211,8 @@ const RECIPE_DATA = [
     "region": "Mediterranean & Southern Europe",
     "tags": [
       "sausage"
-    ]
+    ],
+    "diets": []
   },
   {
     "id": "R11",
@@ -245,7 +257,10 @@ const RECIPE_DATA = [
       "fibre": 4
     },
     "protein": "Beef",
-    "region": "Mediterranean & Southern Europe"
+    "region": "Mediterranean & Southern Europe",
+    "diets": [
+      "keto-friendly"
+    ]
   },
   {
     "id": "R12",
@@ -287,7 +302,10 @@ const RECIPE_DATA = [
       "fibre": 3.7
     },
     "protein": "Beef",
-    "region": "Northern Europe"
+    "region": "Northern Europe",
+    "diets": [
+      "keto-friendly"
+    ]
   },
   {
     "id": "R13",
@@ -326,7 +344,11 @@ const RECIPE_DATA = [
       "fibre": 2.1
     },
     "protein": "Eggs",
-    "region": "Everyday / mixed"
+    "region": "Everyday / mixed",
+    "diets": [
+      "vegetarian",
+      "keto-friendly"
+    ]
   },
   {
     "id": "R15",
@@ -375,7 +397,8 @@ const RECIPE_DATA = [
       "fibre": 7.7
     },
     "protein": "Beef",
-    "region": "North America"
+    "region": "North America",
+    "diets": []
   },
   {
     "id": "R16",
@@ -422,7 +445,10 @@ const RECIPE_DATA = [
       "fibre": 5.9
     },
     "protein": "Lamb",
-    "region": "North Africa"
+    "region": "North Africa",
+    "diets": [
+      "keto-friendly"
+    ]
   },
   {
     "id": "R18",
@@ -472,7 +498,8 @@ const RECIPE_DATA = [
       "fibre": 5.5
     },
     "protein": "Turkey",
-    "region": "South Asia"
+    "region": "South Asia",
+    "diets": []
   },
   {
     "id": "R19",
@@ -517,7 +544,10 @@ const RECIPE_DATA = [
       "fibre": 2.3
     },
     "protein": "Beef",
-    "region": "East & Southeast Asia"
+    "region": "East & Southeast Asia",
+    "diets": [
+      "keto-friendly"
+    ]
   },
   {
     "id": "R20",
@@ -562,7 +592,10 @@ const RECIPE_DATA = [
       "fibre": 3
     },
     "protein": "Fish",
-    "region": "East & Southeast Asia"
+    "region": "East & Southeast Asia",
+    "diets": [
+      "keto-friendly"
+    ]
   },
   {
     "id": "R21",
@@ -607,7 +640,10 @@ const RECIPE_DATA = [
       "fibre": 2.4
     },
     "protein": "Beef",
-    "region": "East & Southeast Asia"
+    "region": "East & Southeast Asia",
+    "diets": [
+      "keto-friendly"
+    ]
   },
   {
     "id": "R22",
@@ -655,7 +691,10 @@ const RECIPE_DATA = [
       "fibre": 4.6
     },
     "protein": "Chicken",
-    "region": "North America"
+    "region": "North America",
+    "diets": [
+      "keto-friendly"
+    ]
   },
   {
     "id": "R23",
@@ -697,7 +736,10 @@ const RECIPE_DATA = [
       "fibre": 4.3
     },
     "protein": "Fish",
-    "region": "Mediterranean & Southern Europe"
+    "region": "Mediterranean & Southern Europe",
+    "diets": [
+      "keto-friendly"
+    ]
   },
   {
     "id": "R24",
@@ -770,7 +812,8 @@ const RECIPE_DATA = [
       "carbs": 20.4,
       "fat": 15.2,
       "fibre": 8.9
-    }
+    },
+    "diets": []
   },
   {
     "id": "R25",
@@ -813,7 +856,8 @@ const RECIPE_DATA = [
     ],
     "nutrition": null,
     "nutritionNote": "Nutrition cannot be estimated reliably: much of the 180ml oil-based marinade is discarded, the amount absorbed is unknown, and the original recipe does not specify the weight of the steak.",
-    "recipeNote": "Source: user-supplied photograph of 'Flank Steak'. The original typed recipe uses overnight marination, charcoal grilling around 5 minutes per side, and thin diagonal slicing. Handwritten gas-grill alternative: 500°F (260°C), around 3 minutes per side. The original suggests leaving the meat in marinade at room temperature for most of the day; this has been changed to refrigerated marination for food safety. The suggested 650–800g weight and four-serving yield are estimates, not stated in the original. Active time excludes overnight marination."
+    "recipeNote": "Source: user-supplied photograph of 'Flank Steak'. The original typed recipe uses overnight marination, charcoal grilling around 5 minutes per side, and thin diagonal slicing. Handwritten gas-grill alternative: 500°F (260°C), around 3 minutes per side. The original suggests leaving the meat in marinade at room temperature for most of the day; this has been changed to refrigerated marination for food safety. The suggested 650–800g weight and four-serving yield are estimates, not stated in the original. Active time excludes overnight marination.",
+    "diets": []
   },
   {
     "id": "S01",
@@ -872,7 +916,8 @@ const RECIPE_DATA = [
       "fibre": 2.5
     },
     "estimated": true,
-    "recipeNote": "Reconstructed from the Thanksgiving version and scaled to six side servings. Quantities are estimates for a soft, bread-forward stuffing with small pieces of meat; adjust the stock by feel, and refine after cooking."
+    "recipeNote": "Reconstructed from the Thanksgiving version and scaled to six side servings. Quantities are estimates for a soft, bread-forward stuffing with small pieces of meat; adjust the stock by feel, and refine after cooking.",
+    "diets": []
   },
   {
     "id": "S02",
@@ -915,7 +960,11 @@ const RECIPE_DATA = [
       "fat": 0.9,
       "fibre": 0.6
     },
-    "recipeNote": "Source: Gourmet, April 1997 (user-supplied photograph). Original yield: about 3 US cups of cooked rice, here divided into six half-cup side servings. US cup conversions and nutrition are approximate. The source uses 1 cup of long-grain rice and ⅓ cup chopped coriander."
+    "recipeNote": "Source: Gourmet, April 1997 (user-supplied photograph). Original yield: about 3 US cups of cooked rice, here divided into six half-cup side servings. US cup conversions and nutrition are approximate. The source uses 1 cup of long-grain rice and ⅓ cup chopped coriander.",
+    "diets": [
+      "vegan",
+      "vegetarian"
+    ]
   },
   {
     "id": "D01",
@@ -956,7 +1005,10 @@ const RECIPE_DATA = [
     },
     "protein": "No main protein",
     "region": "North America",
-    "servingSuggestion": "For a stronger whisky flavour, optionally serve with whisky cream: lightly whip 150ml cold double cream with 1–2 tsp Jack Daniel's and 1 tsp icing sugar until soft peaks form. Serve separately. This is an optional, untested variation and is not included in the pie's nutritional estimate."
+    "servingSuggestion": "For a stronger whisky flavour, optionally serve with whisky cream: lightly whip 150ml cold double cream with 1–2 tsp Jack Daniel's and 1 tsp icing sugar until soft peaks form. Serve separately. This is an optional, untested variation and is not included in the pie's nutritional estimate.",
+    "diets": [
+      "vegetarian"
+    ]
   },
   {
     "id": "D02",
@@ -997,7 +1049,10 @@ const RECIPE_DATA = [
       "fibre": 5.1
     },
     "protein": "No main protein",
-    "region": "North America"
+    "region": "North America",
+    "diets": [
+      "vegetarian"
+    ]
   },
   {
     "id": "R33",
@@ -1047,7 +1102,8 @@ const RECIPE_DATA = [
     ],
     "nutrition": null,
     "nutritionNote": "Roughly 485–535 kcal per portion including an estimated 20g toasted pine nuts divided between four. Indicative only, not calculated from the exact purchased ingredients. Turkey fat content and yoghurt will affect calories.",
-    "recipeNote": "Nicole and Tom tried and enjoyed the meatball-and-orzo dinner and added toasted pine nuts, which they felt improved it. The 20g pine nut quantity is a suggested amount, as the actual amount they added is unknown. Four servings, with leftovers. No numerical rating agreed yet."
+    "recipeNote": "Nicole and Tom tried and enjoyed the meatball-and-orzo dinner and added toasted pine nuts, which they felt improved it. The 20g pine nut quantity is a suggested amount, as the actual amount they added is unknown. Four servings, with leftovers. No numerical rating agreed yet.",
+    "diets": []
   },
   {
     "id": "R34",
@@ -1076,7 +1132,7 @@ const RECIPE_DATA = [
     "ingredients": [
       "450–525g rump steak, trimmed and sliced against the grain",
       "300g chestnut mushrooms, sliced",
-      "165g dry jasmine rice",
+      "1 cup dry jasmine rice (use your packet's cup measure and water ratio)",
       "3 spring onions, whites and greens separated",
       "3 garlic cloves, finely grated (1 for marinade, 2 for mushrooms)",
       "8g fresh ginger, finely grated",
@@ -1100,14 +1156,15 @@ const RECIPE_DATA = [
     "steps": [
       "Marinate the beef: Combine 2 tbsp soy sauce, 1 tsp rice vinegar, 1 tsp sesame oil, 1 grated garlic clove, approximately 2g ginger and ¼ tsp white pepper. Toss with steak, cover and refrigerate for 30–60 minutes. Drain and pat dry before searing; discard the used marinade.",
       "Quick-pickle the cucumber with 2 tbsp rice vinegar, 1 tsp honey and a pinch of salt. Set aside, stirring occasionally.",
-      "Rinse 165g jasmine rice. Cook using the water amount on the packet (often around 250ml). Rest covered for 5 minutes, then fluff.",
+      "Rinse one cup of dry jasmine rice, using the same cup measure as the cooking instructions on your packet. Add the recommended water quantity for one cup, cook according to the packet and rest covered for 5 minutes before fluffing.",
       "Brown the mushrooms separately: Heat about ½ tsp neutral oil over medium-high heat and fry the sliced mushrooms for 6–8 minutes until their moisture evaporates and edges turn golden. Stir in spring onion whites, remaining 2 garlic cloves and roughly 6g ginger for the final 30–45 seconds. Transfer to a plate.",
       "Sear the drained beef in a hot pan with the remaining 1 tsp neutral oil, working in batches. Thin strips generally need about 1–2 minutes per side. Remove before making the glaze so the beef doesn't overcook.",
       "Create the glaze in the empty pan: Bubble 2 tbsp soy sauce, 1 tbsp honey and 1 tsp rice vinegar (plus optional dark soy) for 1–2 minutes. Mix the cornflour with 1 tbsp cold water and gradually stir in; simmer briefly until shiny and coating the spoon. Add a little water only if too thick.",
       "Return beef and mushrooms to the thickened glaze and toss for about 30 seconds. Divide the rice, glazed beef and mushrooms into FOUR bowls. Add the pickled cucumber, spring onion greens and optional sesame seeds."
     ],
     "nutrition": null,
-    "nutritionNote": "Approximately 400–500 kcal per bowl, based on four portions and the same steak, mushroom and rice quantities actually used. Indicative only; fattier steak or more oil may change the result. The revised glaze has not been tasted yet.",
-    "recipeNote": "The original Korean steak & mushroom rice bowls were enjoyed by Nicole and Tom. They originally planned three portions, but in practice the cooked batch made FOUR portions from 450–525g steak, 300g mushrooms and 165g dry rice. The original sauce was too watery, ginger-heavy and lacking soy flavour. This proposed V2 keeps the tested base quantities and adds a 30–60 minute soy marinade with white pepper, reduces ginger to 8g total, browns the mushrooms independently and uses a separate reduced honey-soy cornflour glaze for a sweeter, shinier coating. V2 remains untested and unrated."
+    "nutritionNote": "Four actual portions. Calorie estimate cannot be confirmed because the exact cup size and rice weight were not recorded; a standard US cup of uncooked jasmine rice is often about 185g, but packet or rice-cooker cups may differ. The soy-glaze revision remains untested.",
+    "recipeNote": "The original Korean steak & mushroom rice bowls were enjoyed by Nicole and Tom. They originally planned three portions, but in practice the cooked batch made FOUR portions from 450–525g steak, 300g mushrooms and one cup of dry jasmine rice (cup volume and gram weight not recorded). The original sauce was too watery, ginger-heavy and lacking soy flavour. This proposed V2 keeps the tested base quantities and adds a 30–60 minute soy marinade with white pepper, reduces ginger to 8g total, browns the mushrooms independently and uses a separate reduced honey-soy cornflour glaze for a sweeter, shinier coating. V2 remains untested and unrated.",
+    "diets": []
   }
 ];

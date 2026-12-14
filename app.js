@@ -6,7 +6,7 @@
   const RATING_KEY = 'ourKitchenRatings_v1';
   let storedRatings = {};
   try { storedRatings = JSON.parse(localStorage.getItem(RATING_KEY) || '{}') || {}; } catch (_) {}
-  let state = { tab:'all', type:'all', protein:'all', region:'all', query:'', sort:'rating', opened:null, servings:2, extras:[] };
+  let state = { tab:'all', type:'all', protein:'all', region:'all', diet:'all', query:'', sort:'rating', opened:null, servings:2, extras:[] };
   const EXTRAS = {
     avocado:{ label:'½ avocado (70g)', n:{kcal:112,protein:1.4,carbs:1.3,fat:10.5,fibre:4.7} },
     feta:{ label:'Feta (30g)', n:{kcal:80,protein:4.2,carbs:1.2,fat:6.3,fibre:0} },
@@ -24,6 +24,12 @@
     if (r.supplementarySource?.url) html += ' Dressing ingredients were also checked against <a href="' + esc(r.supplementarySource.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.supplementarySource.name) + '</a>.';
     return html + '</p></section>';
   }
+  const DIET_LABELS = {'vegan':'Vegan','vegetarian':'Vegetarian','keto-friendly':'Keto-friendly'};
+  function dietsFor(r) { return Array.isArray(r.diets)?r.diets:[]; }
+  function dietBadges(r) {
+    const shown=dietsFor(r).filter(d=>d!=='vegetarian'||!dietsFor(r).includes('vegan'));
+    return shown.length?'<div class="diet-tags">'+shown.map(d=>'<span class="diet-tag">'+esc(DIET_LABELS[d]||d)+'</span>').join('')+'</div>':'';
+  }
   function ratingFor(r) { return Object.prototype.hasOwnProperty.call(storedRatings,r.id) ? storedRatings[r.id] : r.rating; }
   function groupFor(r) { const s=ratingFor(r); return s===null||s===undefined?'unrated':s>=4.5?'favourite':s>=4||(r.rotationCandidate && !Object.prototype.hasOwnProperty.call(storedRatings,r.id))?'rotation':'improve'; }
   function qualifying(r) { const s=ratingFor(r); return s==null || s>2; }
@@ -35,7 +41,8 @@
       if(state.type!=='all' && r.type!==state.type) return false;
       if(state.protein!=='all' && r.protein!==state.protein && !(r.proteins||[]).includes(state.protein)) return false;
       if(state.region!=='all' && r.region!==state.region) return false;
-      const haystack=[r.title,r.cuisine,r.region,r.protein,...(r.proteins||[]),...(r.tags||[]),r.type,r.outline||'',...r.ingredients].join(' ').toLowerCase();
+      if(state.diet!=='all' && !dietsFor(r).includes(state.diet)) return false;
+      const haystack=[r.title,r.cuisine,r.region,r.protein,...(r.proteins||[]),...(r.tags||[]),...dietsFor(r).map(d=>DIET_LABELS[d]||d),r.type,r.outline||'',...r.ingredients].join(' ').toLowerCase();
       return !state.query || haystack.includes(state.query);
     });
     arr.sort((a,b) => state.sort==='az'?a.title.localeCompare(b.title):state.sort==='quick'?(a.minutes??Infinity)-(b.minutes??Infinity):(ratingFor(b)??-1)-(ratingFor(a)??-1)||a.title.localeCompare(b.title));
@@ -46,7 +53,7 @@
     const detailed=!!r.steps.length && !r.draft;
     return `<button class="recipe-card" data-id="${esc(r.id)}" aria-label="Open ${esc(r.title)}">
       <div class="card-top"><span class="dish-art ${esc(r.type)}">${esc(r.emoji)}</span><span class="rating ${ratingFor(r)==null?'unrated':''}">${esc(ratingText(r))}</span></div>
-      <div class="card-body"><div class="card-meta">${esc(r.cuisine)} · ${esc(r.type)}${r.type!=="Dessert"?" · "+esc((r.proteins&&r.proteins.length>1)?r.proteins.join(" + "):r.protein):""}</div><h3>${esc(r.title)}</h3></div>
+      <div class="card-body"><div class="card-meta">${esc(r.cuisine)} · ${esc(r.type)}${r.type!=="Dessert"?" · "+esc((r.proteins&&r.proteins.length>1)?r.proteins.join(" + "):r.protein):""}</div><h3>${esc(r.title)}</h3>${dietBadges(r)}</div>
       <div class="card-bottom"><span class="card-time">◷ ${esc(r.timeLabel||(r.minutes>0?r.minutes+' min':'Time to confirm'))} <span class="card-full"> · ${r.rotationCandidate?'Retest in rotation':r.draft?'Draft':detailed?'Full recipe':'Summary only'}</span></span><span class="card-cta">View recipe →</span></div>
     </button>`;
   }
@@ -116,6 +123,7 @@
     const ratingOptions=['','1','1.5','2','2.5','3','3.5','4','4.5','5'].map(s=>`<option value="${s}" ${(ratingFor(r)??'').toString()===s?'selected':''}>${s?s+'/5':'Unrated'}</option>`).join('');
     $('detailContent').innerHTML=`
       <header class="detail-header"><div class="eyebrow dark">${esc(r.cuisine)} · ${esc(r.type)}${r.type!=="Dessert"?" · "+esc((r.proteins&&r.proteins.length>1)?r.proteins.join(" + "):r.protein):""}</div><h2 id="detailTitle">${esc(r.emoji)} ${esc(r.title)}</h2><div class="detail-byline"><span class="rating ${ratingFor(r)==null?'unrated':''}">${esc(ratingText(r))}</span><span>◷ ${esc(r.timeLabel||(r.minutes>0?r.minutes+' minutes':'Time to confirm'))}</span><span>· ${r.draft?'Draft · quantities to confirm':full?'Complete recipe':'Overview only'}</span></div>
+      ${dietBadges(r)}${r.dietNote?'<p class="mini-note">'+esc(r.dietNote)+'</p>':''}
       <div class="rating-update"><label for="ratingEdit">Joint rating:</label><select id="ratingEdit" aria-label="Edit joint rating">${ratingOptions}</select><span class="mini-note">1 or 2 stars hides this dish from the book.</span></div>
       <div class="detail-actions">${full && !r.draft && r.plannerReady!==false && r.type!=="Dessert"?'<button class="button dark" id="addPlanBtn">Add to meal plan</button>':''}<button class="button" id="printBtn">Print recipe</button><button class="button" id="copyBtn">Copy recipe</button></div></header>
       <section class="detail-section"><div class="section-minihead"><h3>Ingredients</h3>${r.draft?'<span class="fixed-label">Quantities to confirm</span>':fixed?`<span class="fixed-label">${esc(r.yieldLabel||'One 23cm pie · 8 slices')}</span>`:(full?`<div class="serve-control" aria-label="Serving size">${[2,4,6].map(n=>`<button type="button" class="${state.servings===n?'active':''}" data-serving="${n}" aria-pressed="${state.servings===n}">${n}</button>`).join('')}</div>`:'<span class="fixed-label">Amounts to verify</span>')}</div>
@@ -174,6 +182,7 @@
   $('typeFilter').addEventListener('change',e=>{state.type=e.target.value;renderGrid();});
   $('proteinFilter').addEventListener('change',e=>{state.protein=e.target.value;renderGrid();});
   $('regionFilter').addEventListener('change',e=>{state.region=e.target.value;renderGrid();});
+  $('dietFilter').addEventListener('change',e=>{state.diet=e.target.value;renderGrid();});
   $('sortFilter').addEventListener('change',e=>{state.sort=e.target.value;renderGrid();});
   $('filterTabs').addEventListener('click',e=>{
     const btn=e.target.closest('[data-filter]');if(!btn)return;
@@ -182,8 +191,8 @@
     renderGrid();
   });
   $('resetFilters').addEventListener('click',()=>{
-    $('searchInput').value='';$('typeFilter').value='all';$('proteinFilter').value='all';$('regionFilter').value='all';$('sortFilter').value='rating';
-    state.query='';state.type='all';state.protein='all';state.region='all';state.sort='rating';
+    $('searchInput').value='';$('typeFilter').value='all';$('proteinFilter').value='all';$('regionFilter').value='all';$('dietFilter').value='all';$('sortFilter').value='rating';
+    state.query='';state.type='all';state.protein='all';state.region='all';state.diet='all';state.sort='rating';
     document.querySelector('[data-filter="all"]').click();
   });
   $('exportButton').addEventListener('click',()=>{

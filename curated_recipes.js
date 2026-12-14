@@ -54,7 +54,11 @@ RECIPE_DATA.push(...[
       "name": "POT GANG, sharing a Dishoom dressing recipe",
       "url": "https://www.potgang.co.uk/blogs/recipes/chilli-broccoli-salad"
     },
-    "recipeNote": "The Dishoom page specifies 45g dressing but omits the dressing ingredient quantities. Those are taken from a separate Dishoom-attributed version on POT GANG. The dressing recipe yields more than needed."
+    "recipeNote": "The Dishoom page specifies 45g dressing but omits the dressing ingredient quantities. Those are taken from a separate Dishoom-attributed version on POT GANG. The dressing recipe yields more than needed.",
+    "diets": [
+      "vegan",
+      "vegetarian"
+    ]
   },
   {
     "id": "R27",
@@ -94,7 +98,11 @@ RECIPE_DATA.push(...[
       "Simmer spring onion whites with garlic, sugar, soy sauce, rice vinegar and chilli crisp for a couple of minutes.",
       "Add the onion greens, then spoon the sauce over the tofu and add optional sesame seeds or oil."
     ],
-    "nutrition": null
+    "nutrition": null,
+    "diets": [
+      "vegan",
+      "vegetarian"
+    ]
   },
   {
     "id": "R28",
@@ -143,7 +151,11 @@ RECIPE_DATA.push(...[
     "nutrition": null,
     "draft": true,
     "plannerReady": false,
-    "recipeNote": "Purple Carrot's publicly accessible recipe gives ingredients and method but no full quantity list. Marked draft and excluded from automatic shopping until quantities can be verified."
+    "recipeNote": "Purple Carrot's publicly accessible recipe gives ingredients and method but no full quantity list. Marked draft and excluded from automatic shopping until quantities can be verified.",
+    "diets": [
+      "vegan",
+      "vegetarian"
+    ]
   },
   {
     "id": "R29",
@@ -189,7 +201,11 @@ RECIPE_DATA.push(...[
       "Heat an ovenproof pan with oil and brown the tempeh. Add chopped shallots, chilli, tomatoes, tomato purée and star anise.",
       "Add vegetable stock and diced squash, cover and transfer to a 180°C oven for roughly 20 minutes. Finish with torn basil; bread is optional."
     ],
-    "nutrition": null
+    "nutrition": null,
+    "diets": [
+      "vegan",
+      "vegetarian"
+    ]
   },
   {
     "id": "R30",
@@ -240,7 +256,12 @@ RECIPE_DATA.push(...[
       "Blend the soup with lime juice, adjust seasoning and finish with coriander leaves and your chosen toppings."
     ],
     "nutrition": null,
-    "recipeNote": "Toppings, including parsnip crisps, peanuts and chilli sauce, are optional. Choose vegetable stock for a vegetarian version."
+    "recipeNote": "Toppings, including parsnip crisps, peanuts and chilli sauce, are optional. Choose vegetable stock for a vegetarian version.",
+    "diets": [
+      "vegan",
+      "vegetarian"
+    ],
+    "dietNote": "This is vegan/vegetarian only if you choose the vegetable-stock option; the alternative chicken stock is neither."
   },
   {
     "id": "R31",
@@ -284,7 +305,11 @@ RECIPE_DATA.push(...[
       "Add stock, dry orzo and drained chickpeas. Simmer gently for about nine minutes until the pasta is tender.",
       "Stir tahini and lemon juice into the soup off the heat, then wilt the greens and season with fresh dill, salt and pepper."
     ],
-    "nutrition": null
+    "nutrition": null,
+    "diets": [
+      "vegan",
+      "vegetarian"
+    ]
   },
   {
     "id": "B01",
@@ -324,7 +349,12 @@ RECIPE_DATA.push(...[
     "yieldLabel": "One large loaf",
     "plannerReady": false,
     "timeLabel": "~24 hours (mostly proving)",
-    "recipeNote": "Uses the official Bittman Project version attributed to Jim Lahey and Mark Bittman. The old markbittman.com URL supplied could not be fetched."
+    "recipeNote": "Uses the official Bittman Project version attributed to Jim Lahey and Mark Bittman. The old markbittman.com URL supplied could not be fetched.",
+    "diets": [
+      "vegan",
+      "vegetarian"
+    ],
+    "dietNote": "Use vegetable-based dusting ingredients; plain flour, yeast, salt and water are vegan."
   },
   {
     "id": "B02",
@@ -364,7 +394,10 @@ RECIPE_DATA.push(...[
     "nutrition": null,
     "fixedYield": true,
     "yieldLabel": "12 biscuits",
-    "plannerReady": false
+    "plannerReady": false,
+    "diets": [
+      "vegetarian"
+    ]
   },
   {
     "id": "B03",
@@ -408,7 +441,11 @@ RECIPE_DATA.push(...[
     "fixedYield": true,
     "yieldLabel": "4 large or 6 smaller pretzels",
     "plannerReady": false,
-    "recipeNote": "Source describes shaping four or six pretzels. Listed as six for a standard batch."
+    "recipeNote": "Source describes shaping four or six pretzels. Listed as six for a standard batch.",
+    "diets": [
+      "vegan",
+      "vegetarian"
+    ]
   },
   {
     "id": "B04",
@@ -449,6 +486,10 @@ RECIPE_DATA.push(...[
     "nutrition": null,
     "fixedYield": true,
     "yieldLabel": "8 medium bagels",
-    "plannerReady": false
+    "plannerReady": false,
+    "diets": [
+      "vegan",
+      "vegetarian"
+    ]
   }
 ]);
