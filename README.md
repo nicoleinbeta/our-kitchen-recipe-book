@@ -1,6 +1,8 @@
-# Our Kitchen: interactive recipe book
+# Our Test Kitchen: interactive recipe book
 
 A simple static recipe book using only HTML, CSS and vanilla JavaScript. It works offline and can also be hosted without a framework, API key or database.
+
+The website is branded **Our Test Kitchen**. Its GitHub Pages URL remains unchanged to preserve existing links and browser-stored recipe ratings and meal plans. The repository name is unchanged.
 
 ## Open it
 

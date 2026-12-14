@@ -1,4 +1,4 @@
-/* Our Kitchen: deliberately dependency-free, offline-first vanilla JavaScript. */
+/* Our Test Kitchen: deliberately dependency-free, offline-first vanilla JavaScript. */
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -198,7 +198,7 @@
   $('exportButton').addEventListener('click',()=>{
     const payload={exportedAt:new Date().toISOString(),notice:'Local static copy; nutrition indicative.',overrides:storedRatings,recipes:allValid()};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob);
-    const a=document.createElement('a');a.href=url;a.download='our-kitchen-recipes-and-ratings.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const a=document.createElement('a');a.href=url;a.download='our-test-kitchen-recipes-and-ratings.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     showToast('Recipe data exported as JSON.');
   });
   renderGrid();

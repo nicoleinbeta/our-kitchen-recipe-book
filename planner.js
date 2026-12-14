@@ -1,4 +1,4 @@
-/* Our Kitchen: simple offline meal planner and shopping list. */
+/* Our Test Kitchen: simple offline meal planner and shopping list. */
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
@@ -222,8 +222,8 @@
   function render(){choices();drawPlan();drawSuggestions();drawShopping()}
   function shoppingText(){
     const list=shopping().filter(x=>!have[x.id]);
-    if(!list.length)return 'Our Kitchen shopping list\nNo remaining items.';
-    return 'Our Kitchen shopping list\n'+GROUPS.map(group=>{
+    if(!list.length)return 'Our Test Kitchen shopping list\nNo remaining items.';
+    return 'Our Test Kitchen shopping list\n'+GROUPS.map(group=>{
       const rows=list.filter(x=>x.group===group);
       return rows.length?'\n'+group+'\n'+rows.map(x=>'- '+x.label+': '+amount(x)).join('\n'):'';
     }).join('\n')+'\n\nQuantities are approximate. Check optional accompaniments and alternatives in the recipes.';
@@ -231,7 +231,7 @@
   async function copy(){
     const content=shoppingText();
     try{if(!navigator.clipboard?.writeText)throw Error('no clipboard');await navigator.clipboard.writeText(content);status('Shopping list copied.')}
-    catch(_){const blob=new Blob([content],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='our-kitchen-shopping-list.txt';a.click();URL.revokeObjectURL(url);status('Shopping list downloaded.')}
+    catch(_){const blob=new Blob([content],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='our-test-kitchen-shopping-list.txt';a.click();URL.revokeObjectURL(url);status('Shopping list downloaded.')}
   }
   $('plannerAdd').addEventListener('click',()=>{$('plannerRecipe').value?addRecipe($('plannerRecipe').value,$('plannerDay').value,$('plannerServings').value):status('Choose a recipe first.')});
   $('plannedMeals').addEventListener('change',e=>{
