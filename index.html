@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#183b35">
   <meta name="description" content="A recipe book with protein and cuisine filters, serving sizes, nutrition and accompaniments.">
   <title>Our Kitchen | Recipe Book</title>
-  <link rel="stylesheet" href="styles.css?v=20261214-4">
+  <link rel="stylesheet" href="styles.css?v=20261214-5">
   <link rel="stylesheet" href="planner.css?v=20261121-1">
 </head>
 <body>
@@ -42,6 +42,15 @@
       <nav id="filterTabs" class="filter-tabs" aria-label="Recipe filters"><button class="filter-btn active" data-filter="all" aria-pressed="true">All recipes</button><button class="filter-btn" data-filter="favourite" aria-pressed="false">★ Favourites</button><button class="filter-btn" data-filter="rotation" aria-pressed="false">Regular rotation</button><button class="filter-btn" data-filter="improve" aria-pressed="false">Could improve</button><button class="filter-btn" data-filter="unrated" aria-pressed="false">Unrated</button></nav>
       <div class="recipe-grid" id="recipeGrid" aria-live="polite"></div>
       <div class="empty-state" id="emptyState" hidden><span>🍽️</span><h3>No matching recipes</h3><p>Try a different search or filter.</p><button class="primary small" id="resetFilters">Reset filters</button></div>
+    </section>
+
+    <section class="future-ideas" aria-labelledby="futureIdeasTitle">
+      <div class="section-heading"><div><div class="eyebrow dark">SAVE FOR ANOTHER DAY</div><h2 id="futureIdeasTitle">Ideas we want to cook.</h2></div></div>
+      <p class="subtle">Not tested or rated yet. These are ideas, not final recipes.</p>
+      <div class="future-ideas-grid">
+        <article class="future-idea"><span class="idea-icon" aria-hidden="true">🥬</span><h3>Choucroute garnie</h3><p>Alsatian sauerkraut braised with sausages, smoked pork, white wine and juniper. Serve with boiled potatoes and Dijon mustard.</p><small>Future meal idea · French / Alsatian</small></article>
+        <article class="future-idea"><span class="idea-icon" aria-hidden="true">🫘</span><h3>Fake cassoulet</h3><p>A shortcut, cassoulet-inspired version of our sausage, cabbage and cannellini bean soup. Reduce stock from 750ml to around 350ml, make the beans more prominent, consider smoked bacon lardons, then finish in the oven for a browned top.</p><small>Future variation · Not traditional cassoulet</small></article>
+      </div>
     </section>
 
     <section class="planner-section" id="plannerSection" aria-labelledby="plannerTitle">
@@ -89,9 +98,9 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer class="wrap footer"><span>✳ our kitchen.</span><span>Plain HTML · CSS · JavaScript · No external services</span></footer>
-  <script src="recipes.js?v=20261214-4"></script>
-  <script src="curated_recipes.js?v=20261214-4"></script>
+  <script src="recipes.js?v=20261214-5"></script>
+  <script src="curated_recipes.js?v=20261214-5"></script>
   <script src="app.js?v=20261214-4"></script>
-  <script src="planner.js?v=20261214-4"></script>
+  <script src="planner.js?v=20261214-5"></script>
 </body>
 </html>

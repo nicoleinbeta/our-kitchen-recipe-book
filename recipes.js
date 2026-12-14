@@ -1166,5 +1166,56 @@ const RECIPE_DATA = [
     "nutritionNote": "Four actual portions. Calorie estimate cannot be confirmed because the exact cup size and rice weight were not recorded; a standard US cup of uncooked jasmine rice is often about 185g, but packet or rice-cooker cups may differ. The soy-glaze revision remains untested.",
     "recipeNote": "The original Korean steak & mushroom rice bowls were enjoyed by Nicole and Tom. They originally planned three portions, but in practice the cooked batch made FOUR portions from 450–525g steak, 300g mushrooms and one cup of dry jasmine rice (cup volume and gram weight not recorded). The original sauce was too watery, ginger-heavy and lacking soy flavour. This proposed V2 keeps the tested base quantities and adds a 30–60 minute soy marinade with white pepper, reduces ginger to 8g total, browns the mushrooms independently and uses a separate reduced honey-soy cornflour glaze for a sweeter, shinier coating. V2 remains untested and unrated.",
     "diets": []
+  },
+  {
+    "id": "R35",
+    "title": "Italian-Style Sausage, Cabbage & Cannellini Bean Soup",
+    "rating": null,
+    "cuisine": "Italian-inspired",
+    "type": "Soup",
+    "baseServings": 4,
+    "minutes": 45,
+    "emoji": "🥣",
+    "protein": "Pork",
+    "region": "Mediterranean & Southern Europe",
+    "tags": [
+      "sausage",
+      "Cumberland",
+      "white cabbage",
+      "cannellini beans",
+      "Worcestershire sauce",
+      "tomato",
+      "tried and liked"
+    ],
+    "diets": [],
+    "extras": [],
+    "ingredients": [
+      "6 Cumberland pork sausages (roughly 400–450g total)",
+      "400–600g white cabbage (about half a head), finely shredded",
+      "1 large onion, diced",
+      "2 medium carrots, diced",
+      "4 garlic cloves, minced",
+      "1 × 400g tin cannellini beans, drained and rinsed",
+      "1 × 400g tin chopped tomatoes",
+      "15g tomato purée (1 tbsp)",
+      "750ml chicken stock",
+      "1 tsp fennel seeds",
+      "1 tsp smoked paprika",
+      "1 tsp dried thyme",
+      "1 tsp Worcestershire sauce",
+      "Optional: 1 tsp olive oil, only if needed",
+      "Optional: 1 tsp fresh lemon juice, to finish",
+      "Salt and black pepper, to taste"
+    ],
+    "steps": [
+      "Brown the sausages: Heat a large deep saucepan over medium-high heat. Brown all six Cumberland sausages for about 6–8 minutes, turning until well coloured. Remove and slice into thick rounds; they will finish cooking in the soup.",
+      "Build the vegetable base: Cook diced onion and carrots in the sausage fat for 3–4 minutes. Add about half the shredded white cabbage and fry a further 5–6 minutes until the edges become golden. Use olive oil only if the pan is dry.",
+      "Bloom the aromatics: Add minced garlic, fennel seeds, smoked paprika, dried thyme and tomato purée. Stir over medium heat for one minute to bring out their flavour.",
+      "Simmer: Return the sausage slices with the remaining cabbage, drained cannellini beans, chopped tomatoes and 750ml chicken stock. Bring to a gentle simmer, partially cover and cook for 15–20 minutes until cabbage is tender and sausage centres are cooked to 75°C.",
+      "Finish and season: Stir in 1 tsp Worcestershire sauce, as used when the dish was made. Add freshly ground black pepper, check for salt and, if desired, a teaspoon of lemon juice to lift the flavour. Divide between four bowls."
+    ],
+    "nutrition": null,
+    "nutritionNote": "Earlier estimate about 400–500 kcal per serving; actual calories depend substantially on the sausages chosen and portion sizes, so no verified nutrition is shown.",
+    "recipeNote": "Nicole and Tom cooked and liked this on 14 December 2026, adding Worcestershire sauce, which is now included in the recipe. No numeric rating was provided. Their two future ideas, choucroute garnie and Fake cassoulet, have been saved separately on the website rather than added as tested recipes."
   }
 ];
