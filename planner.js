@@ -91,6 +91,9 @@
     [/ground cinnamon/i,'cinnamon','Ground cinnamon','Herbs & spices'],
     [/\bturmeric\b/i,'turmeric','Turmeric','Herbs & spices'],
     [/chilli flakes|chilli powder/i,'chilli','Chilli flakes or powder','Herbs & spices'],
+    [/pine nuts/i,'pine-nuts','Pine nuts','Cupboard'],
+    [/cornflour/i,'cornflour','Cornflour','Cupboard'],
+    [/\bwhite pepper\b/i,'white-pepper','White pepper','Herbs & spices'],
     [/sesame seeds/i,'sesame-seeds','Sesame seeds','Cupboard'],
     [/salt|black pepper/i,'salt-pepper','Salt & pepper','Herbs & spices']
   ];

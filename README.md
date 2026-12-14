@@ -68,9 +68,14 @@ Ten source-linked recipes were added on 29 November 2026, credited to Dishoom, S
 
 - **Creamy Chicken, Mushroom & Spinach Soup (Herb-Enhanced)** (R32): separate four-serving, 40-minute soup variation. The simpler rice-free soup tested on 3 December was rated approximately **3–3.5/5**, recorded as **3.5/5** for this entry. New herb and umami changes are **not yet tested**. Thyme and sage are added with the garlic and deeply browned mushrooms, the bay leaf with the stock, with nutmeg and lemon to finish. Tom's optional umami enhancement is 1–2 tsp white miso and, if desired, 5–10g dried porcini. The `rotationCandidate` flag puts this entry into **Regular rotation** until rated again, without upgrading the score. The separate original chicken, mushroom & wild rice soup (R04), rated **5/5**, remains untouched.
 
+## New weeknight dishes (14 December 2026)
+
+- **Turkey & Feta Meatballs with Lemony Orzo, Spinach & Toasted Pine Nuts (R33):** Four portions. Tried and enjoyed, with toasted pine nuts added as an improvement. The 20g pine-nut quantity is suggested, not a recorded quantity. Numeric rating pending.
+- **Korean-Style Steak & Mushroom Rice Bowls (Soy-Glaze V2) (R34):** Four portions, as actually obtained when the original planned three-serving quantity of 450–525g steak, 300g mushrooms and 165g dry rice was cooked. V1 was liked but needed more soy, less ginger and a thicker glaze. V2 adds a soy-and-white-pepper marinade, separately browns mushrooms, and reduces a honey-soy glaze thickened with cornflour. **V2 is untested and unrated.** Both recipes support the meal planner and consolidated shopping list.
+
 ## What is included
 
-- 26 main dishes and soups, two rated Thanksgiving apple pies, three side dishes and four baking recipes.
+- 28 main dishes and soups, two rated Thanksgiving apple pies, three side dishes and four baking recipes.
 - The five dishes rated exactly 1 or 2 are excluded from the shipped dataset, not merely hidden with CSS.
 - The 2.5-rated chipotle beef bowls remain included with their lower rating. Change this rule if you want to exclude anything below 3.
 - 17 recipes with ingredient quantities, including two pies, the estimated stuffing and coriander rice. The flank steak marinade has amounts, but no verified nutrition because most is discarded.
