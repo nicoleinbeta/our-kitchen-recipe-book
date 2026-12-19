@@ -89,9 +89,16 @@ Ten source-linked recipes were added on 29 November 2026, credited to Dishoom, S
 
 The two future ideas appear in their own section of the website, separate from the cooked and rated recipes.
 
+## Sally's Baking additions (19 December 2026)
+
+Two new original-source-linked recipes from **Sally McKenney at Sally's Baking**. Both are stored as standalone recipes, are **unrated**, and contain condensed/paraphrased methods with ingredient quantities preserved from the published recipe. The complete originals are linked inside their recipe details.
+
+- **Soft Pretzel Bites (B05)**: five dozen (~60) bites, quick yeast dough, 120g bicarbonate of soda in a 2.1-litre boiling bath, short 10–15-second dips and around 15 minutes baking. Vegetarian. Fixed-yield baking recipe, not included in the dinner meal planner. [Source](https://sallysbakingaddiction.com/soft-pretzel-bites/#tasty-recipes-74980).
+- **Spicy Nacho Cheese Sauce (S03)**: about two US cups (~480ml), with butter, flour, whole milk, freshly grated cheddar, hot sauce and cayenne. Fixed-yield dipping sauce, separate from the pretzel recipe and not in the dinner planner. Vegetarian only when a vegetarian-rennet cheddar is used. [Source](https://sallysbakingaddiction.com/spicy-nacho-cheese-sauce/#tasty-recipes-75460).
+
 ## What is included
 
-- 29 main dishes and soups, two rated Thanksgiving apple pies, three side dishes and four baking recipes.
+- 29 main dishes and soups, two rated Thanksgiving apple pies, four side dishes (including a sauce) and five baking recipes.
 - The five dishes rated exactly 1 or 2 are excluded from the shipped dataset, not merely hidden with CSS.
 - The 2.5-rated chipotle beef bowls remain included with their lower rating. Change this rule if you want to exclude anything below 3.
 - 17 recipes with ingredient quantities, including two pies, the estimated stuffing and coriander rice. The flank steak marinade has amounts, but no verified nutrition because most is discarded.

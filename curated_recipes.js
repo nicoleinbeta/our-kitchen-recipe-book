@@ -491,5 +491,107 @@ RECIPE_DATA.push(...[
       "vegan",
       "vegetarian"
     ]
+  },
+  {
+    "id": "B05",
+    "title": "Soft Pretzel Bites",
+    "rating": null,
+    "source": {
+      "name": "Sally McKenney, Sally's Baking",
+      "url": "https://sallysbakingaddiction.com/soft-pretzel-bites/#tasty-recipes-74980"
+    },
+    "cuisine": "American baking",
+    "type": "Baking",
+    "baseServings": 60,
+    "minutes": 60,
+    "emoji": "🥨",
+    "protein": "No main protein",
+    "region": "North America",
+    "tags": [
+      "pretzel bites",
+      "pretzel",
+      "baking",
+      "yeast",
+      "bicarbonate of soda",
+      "cheese dip",
+      "vegetarian"
+    ],
+    "diets": [
+      "vegetarian"
+    ],
+    "extras": [],
+    "ingredients": [
+      "360ml lukewarm water (about 38°C, for dough)",
+      "7g instant or active dried yeast (2¼ tsp)",
+      "1 tbsp brown or white sugar",
+      "1 tsp fine salt",
+      "14g unsalted butter, melted and cooled slightly",
+      "469–500g plain flour (start with 469g; bread flour also works)",
+      "2.1 litres water (for the bicarbonate of soda bath)",
+      "120g bicarbonate of soda (for the bath)",
+      "Coarse sea salt, to sprinkle while wet"
+    ],
+    "steps": [
+      "Activate the yeast by stirring it with the warm dough water and sugar. After about five minutes, add the salt, melted butter and most of the flour. Work in the remaining flour only as needed to form a soft dough.",
+      "Knead by hand or using a dough hook for about five minutes, until the dough is smooth and a little tacky, not dry. Cover loosely and allow to rest for 10–30 minutes.",
+      "Heat the oven to 200°C conventional (approximately 180°C fan) and line two baking trays. Divide the dough into six pieces, roll each into a long rope (around 50cm), then cut into bite-size lengths of roughly 4–5cm.",
+      "Boil 2.1 litres water with the 120g bicarbonate of soda in a large pot. Lower eight to ten dough pieces into the bath at a time for just 10–15 seconds, then lift out with a slotted spoon and drain well.",
+      "Place the dipped pieces on the trays and scatter with coarse sea salt while the surfaces are damp. Bake for about 15 minutes until nicely browned. Serve warm, ideally with the separate Spicy Nacho Cheese Sauce recipe."
+    ],
+    "nutrition": null,
+    "fixedYield": true,
+    "yieldLabel": "About 60 bite-sized pretzels (5 dozen)",
+    "plannerReady": false,
+    "servingSuggestion": "Pair with the separate Spicy Nacho Cheese Sauce recipe (S03), also credited to Sally McKenney. The sauce is a different recipe and not included in this batch.",
+    "recipeNote": "Condensed and reworded from Sally's Baking, preserving the author's full original batch and bicarbonate of soda dipping method. The quick bath should only be 10–15 seconds; leaving the bites longer can give them an unpleasant alkaline flavour. To freeze, bake without the salt topping, cool, freeze in an airtight bag, then sprinkle with salt when reheating. Not yet tested or rated in Our Test Kitchen. For the original tutorial, shaping photos and full notes, use the linked source."
+  },
+  {
+    "id": "S03",
+    "title": "Spicy Nacho Cheese Sauce",
+    "rating": null,
+    "source": {
+      "name": "Sally McKenney, Sally's Baking",
+      "url": "https://sallysbakingaddiction.com/spicy-nacho-cheese-sauce/#tasty-recipes-75460"
+    },
+    "cuisine": "American",
+    "type": "Side",
+    "baseServings": 8,
+    "minutes": 20,
+    "emoji": "🧀",
+    "protein": "No main protein",
+    "region": "North America",
+    "tags": [
+      "nacho cheese",
+      "cheese sauce",
+      "cheddar",
+      "spicy",
+      "pretzel dip",
+      "sauce",
+      "vegetarian option"
+    ],
+    "diets": [],
+    "extras": [],
+    "ingredients": [
+      "56g unsalted butter",
+      "31g plain flour",
+      "480ml whole milk",
+      "250g mature cheddar, freshly grated",
+      "30ml hot sauce (2 tbsp, adjust for heat)",
+      "1 tsp cayenne pepper (reduce or omit for a milder dip)",
+      "Salt and black pepper, to taste"
+    ],
+    "steps": [
+      "Melt the butter in a saucepan over medium heat. Stir in the flour and cook for 1–2 minutes to form a smooth roux without browning it.",
+      "Gradually pour in the milk while whisking continuously. Cook for about five minutes, stirring, until thick but still loose enough to pour.",
+      "Reduce the heat to low and gradually whisk in the freshly grated cheddar until just melted and smooth. Avoid boiling once the cheese goes in.",
+      "Add the hot sauce and cayenne, starting with less if preferred. Taste, season with salt and pepper, and serve warm with the separate Soft Pretzel Bites (B05), tortilla chips or vegetables. If it thickens on standing, gently rewarm with a splash of milk."
+    ],
+    "nutrition": null,
+    "fixedYield": true,
+    "yieldLabel": "About 2 US cups (roughly 480ml), around eight 60ml portions",
+    "plannerReady": false,
+    "servingSuggestion": "Ideal alongside Sally's Soft Pretzel Bites (B05), stored as a separate recipe. Also works with steamed broccoli or tortilla chips.",
+    "dietNote": "Can be vegetarian if you choose cheddar made with vegetarian rennet; check the cheese packaging.",
+    "recipeNote": "This is Sally McKenney's cheese dip in its original approximately two-cup batch, with instructions summarised rather than copied. The author's recipe says to refrigerate leftovers for up to five days; reheat gently. Grate cheese from a block for a smoother sauce. Not yet tasted or numerically rated in Our Test Kitchen."
   }
 ]);
