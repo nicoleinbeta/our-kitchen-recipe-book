@@ -1216,6 +1216,115 @@ const RECIPE_DATA = [
     ],
     "nutrition": null,
     "nutritionNote": "Earlier estimate about 400–500 kcal per serving; actual calories depend substantially on the sausages chosen and portion sizes, so no verified nutrition is shown.",
-    "recipeNote": "Nicole and Tom cooked and liked this on 14 December 2026, adding Worcestershire sauce, which is now included in the recipe. No numeric rating was provided. Their two future ideas, choucroute garnie and Fake cassoulet, have been saved separately on the website rather than added as tested recipes."
+    "recipeNote": "Nicole and Tom cooked and liked this on 14 December 2026, adding Worcestershire sauce, which is now included in the recipe. No numeric rating was provided. Choucroute garnie now has its own unrated full recipe; Fake cassoulet remains a future idea."
+  },
+  {
+    "id": "R36",
+    "title": "Alsatian Choucroute Garnie",
+    "rating": null,
+    "cuisine": "French / Alsatian",
+    "type": "Main",
+    "baseServings": 2,
+    "minutes": 60,
+    "emoji": "🥬",
+    "protein": "Pork",
+    "region": "Western Europe",
+    "tags": [
+      "sauerkraut",
+      "sausage",
+      "gammon",
+      "bacon",
+      "Riesling",
+      "juniper",
+      "caraway"
+    ],
+    "diets": [],
+    "extras": [],
+    "ingredients": [
+      "500g sauerkraut",
+      "100g smoked bacon lardons",
+      "150g gammon steak or smoked pork loin",
+      "2 garlic and pork sausages",
+      "2 frankfurters",
+      "250g baby potatoes",
+      "1 small onion, thinly sliced",
+      "2 garlic cloves, minced",
+      "150ml dry Riesling",
+      "100ml chicken stock",
+      "5 juniper berries, lightly crushed",
+      "1 bay leaf",
+      "½ tsp caraway seeds",
+      "10g butter",
+      "Black pepper, to taste",
+      "Dijon mustard, to serve"
+    ],
+    "steps": [
+      "Drain and taste the sauerkraut. If particularly sour or salty, rinse briefly under cold water and gently squeeze out the excess liquid.",
+      "Melt the butter in a casserole dish over medium heat. Brown the garlic and pork sausages for 5 minutes, turning regularly. Remove and set aside.",
+      "Fry the smoked bacon lardons for 3–4 minutes. Add the onion and cook for another 5 minutes until softened. Add garlic, juniper, caraway and bay leaf; cook for one minute.",
+      "Pour in the Riesling and scrape up the browned bits. Stir in the sauerkraut, chicken stock and black pepper.",
+      "Nestle the browned pork sausages in the sauerkraut, cover and gently simmer for 35 minutes. Add the raw gammon steak for the final 15–20 minutes (adjust for thickness) and the frankfurters for the final 8–10 minutes, or according to their packet instructions. If using already-cooked pork loin instead, add it near the end to reheat. Make sure the raw meat is fully cooked and the sausages are piping hot throughout.",
+      "Meanwhile, boil the baby potatoes separately in salted water for 15–20 minutes until tender. Drain and toss with a little butter if desired.",
+      "Remove the lid towards the end if the sauerkraut is too wet. Taste before adding any salt, as the cured meats are already salty. Remove the bay leaf and serve the sauerkraut topped with the meats, potatoes on the side and Dijon mustard."
+    ],
+    "nutrition": null,
+    "nutritionNote": "Not calculated; the nutrition depends on the particular sausages, cured meats and potato portions used.",
+    "servingSuggestion": "Serve the potatoes separately; Tom can omit them and enjoy the sauerkraut and meats.",
+    "recipeNote": "Two-serving home-kitchen adaptation using garlic and pork sausages in place of traditional smoked Alsatian sausage. Gammon or smoked pork loin both work. Not yet rated."
+  },
+  {
+    "id": "R37",
+    "title": "French Dijon Chicken with Mushrooms",
+    "rating": null,
+    "cuisine": "French-inspired",
+    "type": "Main",
+    "baseServings": 2,
+    "minutes": 35,
+    "emoji": "🍗",
+    "protein": "Chicken",
+    "region": "Western Europe",
+    "tags": [
+      "chicken thighs",
+      "mushroom",
+      "Dijon",
+      "mustard",
+      "Riesling",
+      "thyme",
+      "broccoli",
+      "cream",
+      "low-carb"
+    ],
+    "diets": [
+      "keto-friendly"
+    ],
+    "extras": [],
+    "ingredients": [
+      "300g boneless, skinless chicken thighs",
+      "150g chestnut mushrooms, sliced",
+      "1 small onion, finely diced",
+      "2 garlic cloves, minced",
+      "75ml dry Riesling",
+      "75ml chicken stock",
+      "50ml double cream",
+      "1 tbsp Dijon mustard",
+      "1½ tsp wholegrain mustard",
+      "3 sprigs fresh thyme",
+      "150g tenderstem broccoli",
+      "15g butter",
+      "Salt and black pepper, to taste"
+    ],
+    "steps": [
+      "Pat the chicken thighs dry and season with salt and pepper. Heat half the butter in a frying pan over medium-high heat. Sear the chicken for 3–4 minutes on each side until golden. Remove and set aside.",
+      "Add the remaining butter and sliced mushrooms. Fry over medium-high heat for 4–5 minutes until nicely browned.",
+      "Reduce the heat to medium. Stir in the onion and thyme and cook for 3–4 minutes. Add the garlic and cook for another minute.",
+      "Pour in the Riesling, scraping up the browned bits. Reduce the wine by approximately half before adding the chicken stock.",
+      "Stir in both mustards and the double cream. Return the chicken and its accumulated juices to the pan.",
+      "Simmer gently, uncovered, for 8–12 minutes, turning the chicken occasionally, until fully cooked through and the sauce coats the back of a spoon.",
+      "Steam the tenderstem broccoli for 4–5 minutes until tender but still slightly crisp.",
+      "Remove the thyme stalks, taste the sauce and adjust with extra Dijon if sharper flavour is wanted, or a splash of stock if too thick. Serve the chicken and mushrooms with the sauce spooned over and broccoli alongside."
+    ],
+    "nutrition": null,
+    "nutritionNote": "Not calculated; nutrition depends on the brands and quantities actually used.",
+    "recipeNote": "Brown the chicken and mushrooms well and reduce the wine before adding cream for a deeper, more savoury sauce. Two servings; not yet rated."
   }
 ];
