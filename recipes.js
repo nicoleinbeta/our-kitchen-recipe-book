@@ -1221,7 +1221,7 @@ const RECIPE_DATA = [
   {
     "id": "R36",
     "title": "Alsatian Choucroute Garnie",
-    "rating": null,
+    "rating": 4.5,
     "cuisine": "French / Alsatian",
     "type": "Main",
     "baseServings": 4,
@@ -1270,7 +1270,7 @@ const RECIPE_DATA = [
     "nutrition": null,
     "nutritionNote": "Not calculated; the nutrition depends on the particular sausages, cured meats and potato portions used.",
     "servingSuggestion": "This batch makes 3–4 portions. Slice the sausages and gammon to divide them between plates. Boil the potatoes first, then finish them in the casserole so they absorb the Riesling, smoked bacon and juniper flavours.",
-    "recipeNote": "Nicole and Tom found that the original quantities made three generous portions or four moderate portions, rather than the two originally expected. The recipe is set to four servings for the portion-size calculator; the original cooked quantities are unchanged. Garlic and pork sausages replace traditional smoked Alsatian sausage; gammon or smoked pork loin both work. On the first cook, raw potatoes did not soften sufficiently in the sauerkraut. The revised method parboils them separately before finishing in the casserole. No numeric rating yet."
+    "recipeNote": "Nicole and Tom found that the original quantities made three generous portions or four moderate portions, rather than the two originally expected. The recipe is set to four servings for the portion-size calculator; the original cooked quantities are unchanged. Garlic and pork sausages replace traditional smoked Alsatian sausage; gammon or smoked pork loin both work. On the first cook, raw potatoes did not soften sufficiently in the sauerkraut. The revised method parboils them separately before finishing in the casserole. Rated 4.5/5 by Nicole and Tom."
   },
   {
     "id": "R37",
