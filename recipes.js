@@ -1263,14 +1263,14 @@ const RECIPE_DATA = [
       "Melt the butter in a casserole dish over medium heat. Brown the garlic and pork sausages for 5 minutes, turning regularly. Remove and set aside.",
       "Fry the smoked bacon lardons for 3–4 minutes. Add the onion and cook for another 5 minutes until softened. Add garlic, juniper, caraway and bay leaf; cook for one minute.",
       "Pour in the Riesling and scrape up the browned bits. Stir in the sauerkraut, 150–200ml chicken stock and black pepper.",
-      "Nestle the browned garlic and pork sausages and the baby potatoes into the sauerkraut, with the potatoes down in the cooking liquid. Cover and simmer gently for 35–40 minutes, stirring occasionally and adding a little more stock if the pot becomes dry. Add the raw gammon steak for the final 15–20 minutes (adjust for thickness) and the frankfurters for the final 8–10 minutes, or according to their packet instructions. If using already-cooked pork loin, add it near the end to reheat. Ensure all raw meat is cooked through and sausages are piping hot throughout.",
-      "Check the potatoes with a knife. If they are still firm, remove any fully cooked meats and keep them covered while the potatoes finish; the acidic sauerkraut can slow softening. Return the meats to the pot to heat through before serving.",
-      "Remove the lid towards the end if the sauerkraut is too wet. Taste before adding any salt, as the cured meats are already salty. Remove the bay leaf and serve the sauerkraut, potatoes and meats together with Dijon mustard."
+      "Nestle the browned garlic and pork sausages in the sauerkraut, cover and simmer gently for 20 minutes. Meanwhile, boil the baby potatoes separately in lightly salted water for around 12–15 minutes, or until just tender when pierced with a knife. Drain them well. Do not add them raw to the sauerkraut, as its acidity can prevent them softening properly.",
+      "Add the parboiled potatoes and raw gammon steak to the casserole, nestling them into the sauerkraut and cooking liquid. Cover and simmer gently for another 15–20 minutes, adding the frankfurters for the final 8–10 minutes (or following their packet instructions). If using already-cooked pork loin, add it towards the end to reheat. Add a splash more stock if needed. Check that the potatoes are completely tender, the raw pork is cooked through and the sausages are piping hot throughout.",
+      "If the sauerkraut is too wet, remove the lid towards the end to reduce the liquid. Taste before adding any salt, as the cured meats are already salty. Remove the bay leaf and serve the sauerkraut, potatoes and meats together with Dijon mustard."
     ],
     "nutrition": null,
     "nutritionNote": "Not calculated; the nutrition depends on the particular sausages, cured meats and potato portions used.",
-    "servingSuggestion": "Serve the potatoes from the same pot so they absorb the Riesling, smoked bacon and juniper flavours.",
-    "recipeNote": "Two-serving home-kitchen adaptation using garlic and pork sausages in place of traditional smoked Alsatian sausage. Gammon or smoked pork loin both work. Not yet rated."
+    "servingSuggestion": "Boil the potatoes first, then finish them in the casserole so they absorb the Riesling, smoked bacon and juniper flavours.",
+    "recipeNote": "Two-serving home-kitchen adaptation using garlic and pork sausages in place of traditional smoked Alsatian sausage. Gammon or smoked pork loin both work. After the first cook, Nicole and Tom found that raw potatoes did not soften sufficiently in the sauerkraut. This revised method parboils them separately before finishing them in the casserole. No numeric rating yet."
   },
   {
     "id": "R37",
