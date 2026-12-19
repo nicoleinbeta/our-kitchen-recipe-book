@@ -1224,7 +1224,7 @@ const RECIPE_DATA = [
     "rating": null,
     "cuisine": "French / Alsatian",
     "type": "Main",
-    "baseServings": 2,
+    "baseServings": 4,
     "minutes": 65,
     "emoji": "🥬",
     "protein": "Pork",
@@ -1269,8 +1269,8 @@ const RECIPE_DATA = [
     ],
     "nutrition": null,
     "nutritionNote": "Not calculated; the nutrition depends on the particular sausages, cured meats and potato portions used.",
-    "servingSuggestion": "Boil the potatoes first, then finish them in the casserole so they absorb the Riesling, smoked bacon and juniper flavours.",
-    "recipeNote": "Two-serving home-kitchen adaptation using garlic and pork sausages in place of traditional smoked Alsatian sausage. Gammon or smoked pork loin both work. After the first cook, Nicole and Tom found that raw potatoes did not soften sufficiently in the sauerkraut. This revised method parboils them separately before finishing them in the casserole. No numeric rating yet."
+    "servingSuggestion": "This batch makes 3–4 portions. Slice the sausages and gammon to divide them between plates. Boil the potatoes first, then finish them in the casserole so they absorb the Riesling, smoked bacon and juniper flavours.",
+    "recipeNote": "Nicole and Tom found that the original quantities made three generous portions or four moderate portions, rather than the two originally expected. The recipe is set to four servings for the portion-size calculator; the original cooked quantities are unchanged. Garlic and pork sausages replace traditional smoked Alsatian sausage; gammon or smoked pork loin both work. On the first cook, raw potatoes did not soften sufficiently in the sauerkraut. The revised method parboils them separately before finishing in the casserole. No numeric rating yet."
   },
   {
     "id": "R37",
