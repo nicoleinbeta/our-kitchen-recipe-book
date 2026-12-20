@@ -2,3 +2,17 @@
 
 /* Saved future ideas, not rated recipes */
 .future-ideas{padding:20px 0 42px}.future-ideas .section-heading h2{margin-bottom:12px}.future-ideas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.future-idea{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px}.future-idea .idea-icon{font-size:26px}.future-idea h3{font-size:21px;margin:12px 0 10px}.future-idea p{font-size:13px;color:#5d7067;line-height:1.7;margin:0 0 14px}.future-idea small{font-size:11px;color:#7c8e81;font-weight:700}@media(max-width:650px){.future-ideas-grid{grid-template-columns:1fr}.future-idea{padding:18px 20px}}
+
+/* Stay-awake cooking mode and recoverable recipe reading state. */
+.resume-recipe{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;padding:14px 17px;background:#f4f8ee;border:1px solid #cadfbd;border-radius:14px}
+.resume-recipe[hidden]{display:none}
+.resume-recipe>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.resume-eyebrow{font-size:10px;font-weight:800;color:#668363;text-transform:uppercase;letter-spacing:.08em}
+.resume-recipe strong{font-size:14px;line-height:1.35}
+.resume-recipe .button{white-space:nowrap}
+.cook-mode-control{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px;padding:12px 13px;background:#f4f7f1;border:1px solid #dce8d8;border-radius:12px}
+.cook-mode-control .mini-note{flex:1;min-width:180px;margin:0}
+.wake-button{white-space:nowrap}
+.wake-button.active{background:var(--green);border-color:var(--green);color:#fff}
+.wake-button:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:650px){.resume-recipe{align-items:stretch;flex-direction:column}.resume-recipe .button{align-self:flex-start}.cook-mode-control{align-items:stretch;flex-direction:column}.cook-mode-control .mini-note{min-width:0}}

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#183b35">
   <meta name="description" content="Our Test Kitchen: a shared recipe book with tried-and-tested dishes, dietary filters, serving sizes, ratings and a meal planner.">
   <title>Our Test Kitchen | Recipe Book</title>
-  <link rel="stylesheet" href="styles.css?v=20261214-5">
+  <link rel="stylesheet" href="styles.css?v=20261220-cook1">
   <link rel="stylesheet" href="planner.css?v=20261121-1">
 </head>
 <body>
@@ -38,6 +38,10 @@
         <select id="dietFilter" aria-label="Dietary preference"><option value="all">All diets</option><option value="vegan">Vegan</option><option value="vegetarian">Vegetarian</option><option value="keto-friendly">Keto-friendly</option></select>
         <select id="typeFilter" aria-label="Meal type"><option value="all">All meal types</option><option value="Main">Main dishes</option><option value="Soup">Soups</option><option value="Breakfast">Breakfast</option><option value="Dessert">Desserts</option><option value="Side">Side dishes</option><option value="Baking">Baking & bread</option></select>
         <select id="sortFilter" aria-label="Sort recipes"><option value="rating">Top rated</option><option value="az">A to Z</option><option value="quick">Quickest first</option></select>
+      </div>
+      <div id="resumeRecipeBar" class="resume-recipe" hidden>
+        <div><span class="resume-eyebrow">Last opened recipe</span><strong id="resumeRecipeName"></strong></div>
+        <button class="button dark" id="resumeRecipeButton" type="button">Resume recipe</button>
       </div>
       <nav id="filterTabs" class="filter-tabs" aria-label="Recipe filters"><button class="filter-btn active" data-filter="all" aria-pressed="true">All recipes</button><button class="filter-btn" data-filter="favourite" aria-pressed="false">★ Favourites</button><button class="filter-btn" data-filter="rotation" aria-pressed="false">Regular rotation</button><button class="filter-btn" data-filter="improve" aria-pressed="false">Could improve</button><button class="filter-btn" data-filter="unrated" aria-pressed="false">Unrated</button></nav>
       <div class="recipe-grid" id="recipeGrid" aria-live="polite"></div>
@@ -99,7 +103,7 @@
   <footer class="wrap footer"><span>✳ our test kitchen.</span><span>Plain HTML · CSS · JavaScript · No external services</span></footer>
   <script src="recipes.js?v=20261219-6"></script>
   <script src="curated_recipes.js?v=20261219-1"></script>
-  <script src="app.js?v=20261214-6"></script>
+  <script src="app.js?v=20261220-cook1"></script>
   <script src="planner.js?v=20261214-6"></script>
 </body>
 </html>

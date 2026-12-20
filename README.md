@@ -115,6 +115,12 @@ Numbers are **rough estimates**, generated from illustrative average ingredient 
 
 The generated `recipes.js` contains the edit-friendly data array. Use a text editor to add recipes or refine values. The original recipe method and ingredients are retained where available; some recipe notes explicitly propose variations not yet tested.
 
+## Cooking mode and return-to-recipe (20 December 2026)
+
+- In a recipe panel, **Keep screen awake** uses the browser's Screen Wake Lock API. The control reports whether the wake lock was actually granted. It remembers the user's preference on that browser and tries to reacquire the lock when the tab becomes visible. The lock is released when the recipe closes. Safari on iPhone supports this API, but the device or OS can refuse or revoke it, including in Low Power Mode. It does not override a manually locked phone.
+- The last-opened recipe now saves its ingredient ticks, selected serving size, selected extras, and recipe-panel scroll position in browser local storage. If the browser reloads while a recipe is open, the site automatically opens that recipe again. After closing it, a **Resume recipe** shortcut remains above the filters. The URL also includes a shareable `#recipe=<ID>` fragment while a recipe is open, which loads directly into that recipe on refresh or when shared.
+- Recipe data, ratings, and the meal planner are unchanged. These reading and wake preferences are local to the browser and do not sync across devices. Clearing site data or using private browsing can remove them.
+
 ## Future enhancements
 
 Once the first version proves useful, consider adding a meal calendar, ingredient consolidation, shared sign-in for Tom, and verified nutrition data. Those would require more than a local static file to sync reliably across devices.

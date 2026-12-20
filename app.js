@@ -6,7 +6,15 @@
   const RATING_KEY = 'ourKitchenRatings_v1';
   let storedRatings = {};
   try { storedRatings = JSON.parse(localStorage.getItem(RATING_KEY) || '{}') || {}; } catch (_) {}
-  let state = { tab:'all', type:'all', protein:'all', region:'all', diet:'all', query:'', sort:'rating', opened:null, servings:2, extras:[] };
+  let state = { tab:'all', type:'all', protein:'all', region:'all', diet:'all', query:'', sort:'rating', opened:null, servings:2, extras:[], checkedIngredients:[] };
+  const READING_KEY='ourTestKitchenReading_v1', WAKE_KEY='ourTestKitchenWake_v1';
+  let savedReading=null, wakeWanted=false, wakeSentinel=null, wakeBusy=false, wakeMessage='';
+  const previousAnchor={value:window.location.hash && !window.location.hash.startsWith('#recipe=')?window.location.hash:''};
+  try {
+    const last=JSON.parse(localStorage.getItem(READING_KEY)||'null');
+    if(last && typeof last.id==='string' && DATA.some(r=>r.id===last.id))savedReading=last;
+    wakeWanted=localStorage.getItem(WAKE_KEY)==='true';
+  }catch(_) {}
   const EXTRAS = {
     avocado:{ label:'½ avocado (70g)', n:{kcal:112,protein:1.4,carbs:1.3,fat:10.5,fibre:4.7} },
     feta:{ label:'Feta (30g)', n:{kcal:80,protein:4.2,carbs:1.2,fat:6.3,fibre:0} },
@@ -29,6 +37,84 @@
   function dietBadges(r) {
     const shown=dietsFor(r).filter(d=>d!=='vegetarian'||!dietsFor(r).includes('vegan'));
     return shown.length?'<div class="diet-tags">'+shown.map(d=>'<span class="diet-tag">'+esc(DIET_LABELS[d]||d)+'</span>').join('')+'</div>':'';
+  }
+
+  /* Keep progress in the current browser, including scroll position and ingredient tick-offs. */
+  function updateResume() {
+    const bar=$('resumeRecipeBar'),r=DATA.find(x=>x.id===savedReading?.id);
+    if(!bar)return;
+    bar.hidden=!r || !!state.opened;
+    if(r)$('resumeRecipeName').textContent=r.title;
+  }
+  function saveReading(open=true) {
+    if(!state.opened)return;
+    savedReading={
+      id:state.opened,servings:state.servings,extras:state.extras.slice(),
+      checked:state.checkedIngredients.slice(),scrollTop:Math.max(0,Math.round($('recipePanel').scrollTop||0)),
+      open,updated:Date.now()
+    };
+    try{localStorage.setItem(READING_KEY,JSON.stringify(savedReading));}catch(_){}
+    updateResume();
+  }
+  function writeRecipeHash(id) {
+    if(!window.history?.replaceState)return;
+    const fragment=id?'#recipe='+encodeURIComponent(id):previousAnchor.value;
+    try{window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search+fragment);}catch(_){}
+  }
+  function recipeFromHash() {
+    const match=/^#recipe=([A-Za-z0-9_-]+)$/.exec(window.location.hash||'');
+    return match && DATA.some(x=>x.id===match[1])?match[1]:null;
+  }
+  function showWakeUI() {
+    const toggle=$('wakeToggle'),status=$('wakeStatus');if(!toggle || !status)return;
+    const supported=!!navigator.wakeLock?.request;
+    toggle.disabled=!supported;
+    const active=!!wakeSentinel && !wakeSentinel.released;
+    toggle.setAttribute('aria-pressed',String(active));
+    toggle.classList.toggle('active',active);
+    toggle.textContent=!supported?'Keep screen awake: unavailable':active?'Keep screen awake: ON':wakeBusy?'Keep screen awake: turning on…':wakeWanted?'Keep screen awake: retry':'Keep screen awake: OFF';
+    status.textContent=!supported?'This browser does not support screen wake lock. Your recipe and reading position will still be saved.':
+      wakeMessage || (active?'The screen should stay on while this recipe is visible. This may use more battery.':
+      wakeBusy?'Requesting permission to keep the screen on.':
+      wakeWanted?'The screen is not currently held awake. Tap to retry.':
+      'Switch on while cooking. Your place is saved even if the phone locks.');
+  }
+  function releaseWake() {
+    const old=wakeSentinel;wakeSentinel=null;
+    if(old)Promise.resolve(old.release()).catch(()=>{});
+    showWakeUI();
+  }
+  async function requestWake() {
+    if(!wakeWanted || !state.opened || document.visibilityState==='hidden' || wakeSentinel || wakeBusy)return;
+    if(!navigator.wakeLock?.request){wakeMessage='Screen wake lock is not available in this browser.';showWakeUI();return;}
+    wakeBusy=true;wakeMessage='';showWakeUI();
+    try{
+      const lock=await navigator.wakeLock.request('screen');
+      if(!wakeWanted || !state.opened || document.visibilityState==='hidden'){
+        await lock.release();
+      }else{
+        wakeSentinel=lock;
+        lock.addEventListener('release',()=>{
+          if(wakeSentinel===lock){
+            wakeSentinel=null;
+            if(wakeWanted && state.opened)wakeMessage='iOS or the browser released screen awake. It will be retried when the page becomes active.';
+            showWakeUI();
+          }
+        });
+      }
+    }catch(_){
+      wakeWanted=false;
+      try{localStorage.setItem(WAKE_KEY,'false');}catch(_){}
+      wakeMessage='The device would not allow screen awake. This can happen with Low Power Mode or browser restrictions.';
+    }finally{wakeBusy=false;showWakeUI();}
+  }
+  function toggleWake() {
+    if(wakeWanted && !wakeSentinel){wakeMessage='';requestWake();return;}
+    wakeWanted=!wakeWanted;
+    wakeMessage='';
+    try{localStorage.setItem(WAKE_KEY,String(wakeWanted));}catch(_){}
+    if(wakeWanted)requestWake();else releaseWake();
+    showWakeUI();
   }
   function ratingFor(r) { return Object.prototype.hasOwnProperty.call(storedRatings,r.id) ? storedRatings[r.id] : r.rating; }
   function groupFor(r) { const s=ratingFor(r); return s===null||s===undefined?'unrated':s>=4.5?'favourite':s>=4||(r.rotationCandidate && !Object.prototype.hasOwnProperty.call(storedRatings,r.id))?'rotation':'improve'; }
@@ -116,7 +202,7 @@
     const f=r.draft?1:state.servings/r.baseServings;
     const full=!!r.steps.length;
     const contents=r.ingredients.length?
-      `<ul class="ing-list">${r.ingredients.map((line,i)=>`<li><label><input type="checkbox" aria-label="Tick ingredient ${i+1}"><span>${esc(fixed||r.draft?line:scaleLine(line,f))}</span></label></li>`).join('')}</ul>`:
+      `<ul class="ing-list">${r.ingredients.map((line,i)=>`<li><label><input type="checkbox" data-ingredient-index="${i}" aria-label="Tick ingredient ${i+1}" ${state.checkedIngredients.includes(i)?'checked':''}><span>${esc(fixed||r.draft?line:scaleLine(line,f))}</span></label></li>`).join('')}</ul>`:
       `<div class="missing-steps">${esc(r.outline||'Original ingredients not recovered.')}</div>`;
     const steps=full?`<ol class="steps">${r.steps.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>`:
       `<div class="info-box"><strong>Full recipe needs recovering</strong>The precise method and quantities have not yet been added for this recipe.</div>`;
@@ -125,7 +211,7 @@
       <header class="detail-header"><div class="eyebrow dark">${esc(r.cuisine)} · ${esc(r.type)}${r.type!=="Dessert"?" · "+esc((r.proteins&&r.proteins.length>1)?r.proteins.join(" + "):r.protein):""}</div><h2 id="detailTitle">${esc(r.emoji)} ${esc(r.title)}</h2><div class="detail-byline"><span class="rating ${ratingFor(r)==null?'unrated':''}">${esc(ratingText(r))}</span><span>◷ ${esc(r.timeLabel||(r.minutes>0?r.minutes+' minutes':'Time to confirm'))}</span><span>· ${r.draft?'Draft · quantities to confirm':full?'Complete recipe':'Overview only'}</span></div>
       ${dietBadges(r)}${r.dietNote?'<p class="mini-note">'+esc(r.dietNote)+'</p>':''}
       <div class="rating-update"><label for="ratingEdit">Joint rating:</label><select id="ratingEdit" aria-label="Edit joint rating">${ratingOptions}</select><span class="mini-note">1 or 2 stars hides this dish from the book.</span></div>
-      <div class="detail-actions">${full && !r.draft && r.plannerReady!==false && r.type!=="Dessert"?'<button class="button dark" id="addPlanBtn">Add to meal plan</button>':''}<button class="button" id="printBtn">Print recipe</button><button class="button" id="copyBtn">Copy recipe</button></div></header>
+      <div class="detail-actions">${full && !r.draft && r.plannerReady!==false && r.type!=="Dessert"?'<button class="button dark" id="addPlanBtn">Add to meal plan</button>':''}<button class="button" id="printBtn">Print recipe</button><button class="button" id="copyBtn">Copy recipe</button></div><div class="cook-mode-control"><button type="button" class="button wake-button" id="wakeToggle" aria-pressed="false">Keep screen awake: OFF</button><p id="wakeStatus" class="mini-note" role="status">Your reading position will be saved.</p></div></header>
       <section class="detail-section"><div class="section-minihead"><h3>Ingredients</h3>${r.draft?'<span class="fixed-label">Quantities to confirm</span>':fixed?`<span class="fixed-label">${esc(r.yieldLabel||'One 23cm pie · 8 slices')}</span>`:(full?`<div class="serve-control" aria-label="Serving size">${[2,4,6].map(n=>`<button type="button" class="${state.servings===n?'active':''}" data-serving="${n}" aria-pressed="${state.servings===n}">${n}</button>`).join('')}</div>`:'<span class="fixed-label">Amounts to verify</span>')}</div>
       ${contents}${full&&!fixed&&!r.draft?`<p class="servings-info">Scaled from the original ${r.baseServings}-serving recipe. Cooking times, oven temperatures, tin sizes and ingredient cuts do not scale automatically. Adjust equipment as needed.</p>`:''}
       </section>
@@ -143,19 +229,22 @@
       try {localStorage.setItem(RATING_KEY,JSON.stringify(storedRatings));} catch (_) {showToast('Browser storage unavailable. Export your data to keep changes.');}
       document.dispatchEvent(new Event('ourKitchen:ratingsChanged'));
       if(val!=='' && Number(val)<=2){closeDetail();showToast('Recipe hidden from the book because its rating is 1 or 2.');renderGrid();return;}
-      renderGrid();detail();showToast('Joint rating updated on this device.');
+      const top=$('recipePanel').scrollTop;renderGrid();detail();$('recipePanel').scrollTop=top;saveReading();showToast('Joint rating updated on this device.');
     });
-    document.querySelectorAll('[data-serving]').forEach(el=>el.addEventListener('click',()=>{state.servings=Number(el.dataset.serving);detail();}));
+    document.querySelectorAll('[data-serving]').forEach(el=>el.addEventListener('click',()=>{const top=$('recipePanel').scrollTop;state.servings=Number(el.dataset.serving);detail();$('recipePanel').scrollTop=top;saveReading();}));
     document.querySelectorAll('[data-extra]').forEach(el=>el.addEventListener('change',()=>{
       if(el.checked)state.extras.push(el.dataset.extra);else state.extras=state.extras.filter(k=>k!==el.dataset.extra);
       $('extraTotals').innerHTML=nutrientWithExtras(r);
       if(r.nutrition) $('nutritionGrid').innerHTML=nutrientTable(selectedNutrition(r),'Nutrition including selected accompaniments');
+      saveReading();
     }));
     const planButton=$('addPlanBtn');
     if(full && !r.draft && r.plannerReady!==false && r.type!=='Dessert' && planButton) planButton.addEventListener('click',()=>{
       document.dispatchEvent(new CustomEvent('ourKitchen:addRecipe',{detail:{id:r.id,servings:state.servings}}));
       closeDetail();
     });
+    $('wakeToggle').addEventListener('click',toggleWake);
+    showWakeUI();
     $('printBtn').addEventListener('click',()=>window.print());
     $('copyBtn').addEventListener('click',()=>{
       const ingredients=r.ingredients.length?r.ingredients.map(v=>'• '+(fixed||r.draft?v:scaleLine(v,f))).join('\n'):'Full ingredients not yet recovered';
@@ -166,9 +255,56 @@
     });
   }
   function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try {document.execCommand('copy');showToast('Recipe copied.');}catch(_){showToast('Copy unavailable in this browser.');}a.remove();}
-  function openDetail(id) { const r=DATA.find(x=>x.id===id);if(!r)return;state.opened=id;state.servings=[2,4,6].includes(r.baseServings)?r.baseServings:2;state.extras=[];detail();$('modalBackdrop').hidden=false;document.body.style.overflow='hidden';$('closeDetail').focus(); }
-  function closeDetail(){ $('modalBackdrop').hidden=true;state.opened=null;document.body.style.overflow=''; }
+  function openDetail(id,restore=true) {
+    const r=DATA.find(x=>x.id===id);if(!r)return;
+    const last=restore && savedReading?.id===id?savedReading:null;
+    state.opened=id;
+    state.servings=last && [2,3,4,6].includes(Number(last.servings))?Number(last.servings):
+      ([2,3,4,6].includes(r.baseServings)?r.baseServings:2);
+    state.extras=last && Array.isArray(last.extras)?last.extras.filter(k=>Object.hasOwn(EXTRAS,k)):[];
+    state.checkedIngredients=last && Array.isArray(last.checked)?last.checked.filter(i=>Number.isInteger(i)&&i>=0&&i<r.ingredients.length):[];
+    $('modalBackdrop').hidden=false;
+    document.body.style.overflow='hidden';
+    detail();
+    $('closeDetail').focus({preventScroll:true});
+    $('recipePanel').scrollTop=last && Number.isFinite(last.scrollTop)?last.scrollTop:0;
+    saveReading(true);
+    writeRecipeHash(id);
+    requestWake();
+  }
+  function closeDetail(){
+    if(!state.opened)return;
+    saveReading(false);
+    state.opened=null;
+    $('modalBackdrop').hidden=true;
+    document.body.style.overflow='';
+    releaseWake();
+    updateResume();
+    if((window.location.hash||'').startsWith('#recipe='))writeRecipeHash(null);
+  }
   $('recipeGrid').addEventListener('click',e=>{const card=e.target.closest('[data-id]');if(card)openDetail(card.dataset.id);});
+  $('resumeRecipeButton').addEventListener('click',()=>{if(savedReading?.id)openDetail(savedReading.id,true);});
+  $('recipePanel').addEventListener('scroll',()=>{if(state.opened)saveReading(true);},{passive:true});
+  $('detailContent').addEventListener('change',e=>{
+    const i=e.target.dataset?.ingredientIndex;
+    if(i===undefined)return;
+    const n=Number(i);if(!Number.isInteger(n))return;
+    if(e.target.checked && !state.checkedIngredients.includes(n))state.checkedIngredients.push(n);
+    if(!e.target.checked)state.checkedIngredients=state.checkedIngredients.filter(x=>x!==n);
+    saveReading();
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(state.opened)saveReading(true);
+    if(document.visibilityState==='visible' && state.opened && wakeWanted)requestWake();
+    else if(document.visibilityState==='hidden')releaseWake();
+  });
+  window.addEventListener('pagehide',()=>{if(state.opened)saveReading(true);});
+  window.addEventListener('pageshow',()=>{if(state.opened && wakeWanted)requestWake();});
+  window.addEventListener('hashchange',()=>{
+    const id=recipeFromHash();
+    if(id && id!==state.opened)openDetail(id,true);
+    else if(!id && state.opened)closeDetail();
+  });
   $('closeDetail').addEventListener('click',closeDetail);
   $('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeDetail();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modalBackdrop').hidden)closeDetail();});
@@ -202,4 +338,8 @@
     showToast('Recipe data exported as JSON.');
   });
   renderGrid();
+  updateResume();
+  const initialHash=recipeFromHash();
+  if(initialHash)openDetail(initialHash,true);
+  else if(savedReading?.open && DATA.some(r=>r.id===savedReading.id))openDetail(savedReading.id,true);
 })();
