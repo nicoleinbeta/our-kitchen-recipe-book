@@ -138,8 +138,14 @@ const RECIPE_DATA = [
       "Add cream and spinach: Stir in 150ml double cream and the spinach; simmer gently for 2–3 minutes until the spinach wilts. Avoid a hard boil.",
       "Balance and finish: If using white miso, dissolve 1 tsp in a ladle of warm broth and stir into the soup; taste before adding up to 1 tsp more. Add a tiny pinch of nutmeg if desired, black pepper and 1 tsp lemon juice. Taste before adding salt because stock and miso can be salty. Add the other teaspoon lemon or extra stock only if needed."
     ],
-    "nutrition": null,
-    "nutritionNote": "Nutrition has not been calculated for this herb-enhanced variation. The chicken, cream and stock amounts vary, and the miso/porcini are optional.",
+    "nutrition": {
+      "kcal": 385,
+      "protein": 26.9,
+      "carbs": 6,
+      "fat": 27.4,
+      "fibre": 2
+    },
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Assumes 450g skinless chicken thighs, 150ml double cream, 750ml stock and no optional porcini, miso or added olive oil. Increasing the cream or chicken changes the result.",
     "recipeNote": "ROTATION / RETEST. Rating 3.5/5 reflects the simpler chicken, mushroom and spinach soup eaten 3 December 2026, BEFORE the proposed changes. To improve it, add thyme and sage when cooking the garlic and browned mushrooms, a bay leaf to the stock and lemon plus a tiny pinch of nutmeg near the end. Tom also suggested a bigger umami note: deeper mushroom browning and optional white miso (or porcini) are untested possibilities. This version is in Regular rotation for retesting; do not increase its rating until it is tasted. The separately rated 5/5 chicken, mushroom & wild rice soup (R04) is unchanged.",
     "diets": [
       "keto-friendly"
@@ -854,8 +860,14 @@ const RECIPE_DATA = [
       "Baste only with marinade that was reserved before it touched raw meat; otherwise boil used marinade thoroughly before using it as a sauce. Watch for flare-ups from the oil and honey.",
       "Rest the steak for 5–10 minutes, then cut into thin slices on the diagonal, against the grain."
     ],
-    "nutrition": null,
-    "nutritionNote": "Nutrition cannot be estimated reliably: much of the 180ml oil-based marinade is discarded, the amount absorbed is unknown, and the original recipe does not specify the weight of the steak.",
+    "nutrition": {
+      "kcal": 380,
+      "protein": 38.4,
+      "carbs": 4.8,
+      "fat": 22.9,
+      "fibre": 0
+    },
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Very rough marinade scenario only: assumes a 725g steak and about 25ml of the marinade oil, 15ml honey and 15ml soy retained across the batch after discarding the rest. Actual intake may vary substantially.",
     "recipeNote": "Source: user-supplied photograph of 'Flank Steak'. The original typed recipe uses overnight marination, charcoal grilling around 5 minutes per side, and thin diagonal slicing. Handwritten gas-grill alternative: 500°F (260°C), around 3 minutes per side. The original suggests leaving the meat in marinade at room temperature for most of the day; this has been changed to refrigerated marination for food safety. The suggested 650–800g weight and four-serving yield are estimates, not stated in the original. Active time excludes overnight marination.",
     "diets": []
   },
@@ -1100,8 +1112,14 @@ const RECIPE_DATA = [
       "Stir baby spinach and butter into the orzo and cook 1–2 minutes until wilted. Turn off the heat, add half the lemon juice, taste, and add more lemon, salt or pepper if needed.",
       "Divide the lemon orzo between four bowls. Top each with 3–4 meatballs, a spoonful of Greek yoghurt and some toasted pine nuts. Finish with parsley if using."
     ],
-    "nutrition": null,
-    "nutritionNote": "Roughly 485–535 kcal per portion including an estimated 20g toasted pine nuts divided between four. Indicative only, not calculated from the exact purchased ingredients. Turkey fat content and yoghurt will affect calories.",
+    "nutrition": {
+      "kcal": 535,
+      "protein": 40.7,
+      "carbs": 35,
+      "fat": 23.9,
+      "fibre": 2.8
+    },
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Assumes 500g 5%-fat turkey mince, 20g toasted pine nuts across four portions, 130g plain Greek yoghurt (approximately 2% fat), all 165g dry orzo, feta, olive oil and butter. The pine-nut amount is a suggestion, not measured when eaten.",
     "recipeNote": "Nicole and Tom tried and enjoyed the meatball-and-orzo dinner and added toasted pine nuts, which they felt improved it. The 20g pine nut quantity is a suggested amount, as the actual amount they added is unknown. Four servings, with leftovers. No numerical rating agreed yet.",
     "diets": []
   },
@@ -1162,8 +1180,14 @@ const RECIPE_DATA = [
       "Create the glaze in the empty pan: Bubble 2 tbsp soy sauce, 1 tbsp honey and 1 tsp rice vinegar (plus optional dark soy) for 1–2 minutes. Mix the cornflour with 1 tbsp cold water and gradually stir in; simmer briefly until shiny and coating the spoon. Add a little water only if too thick.",
       "Return beef and mushrooms to the thickened glaze and toss for about 30 seconds. Divide the rice, glazed beef and mushrooms into FOUR bowls. Add the pickled cucumber, spring onion greens and optional sesame seeds."
     ],
-    "nutrition": null,
-    "nutritionNote": "Four actual portions. Calorie estimate cannot be confirmed because the exact cup size and rice weight were not recorded; a standard US cup of uncooked jasmine rice is often about 185g, but packet or rice-cooker cups may differ. The soy-glaze revision remains untested.",
+    "nutrition": {
+      "kcal": 455,
+      "protein": 33.3,
+      "carbs": 47.5,
+      "fat": 14.1,
+      "fibre": 2.1
+    },
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Assumes one measuring cup of uncooked jasmine rice weighs about 185g, 487g trimmed rump steak, 300g cucumber and all glaze consumed. The actual cup size and rice weight are unknown, and the glaze revision is untested.",
     "recipeNote": "The original Korean steak & mushroom rice bowls were enjoyed by Nicole and Tom. They originally planned three portions, but in practice the cooked batch made FOUR portions from 450–525g steak, 300g mushrooms and one cup of dry jasmine rice (cup volume and gram weight not recorded). The original sauce was too watery, ginger-heavy and lacking soy flavour. This proposed V2 keeps the tested base quantities and adds a 30–60 minute soy marinade with white pepper, reduces ginger to 8g total, browns the mushrooms independently and uses a separate reduced honey-soy cornflour glaze for a sweeter, shinier coating. V2 remains untested and unrated.",
     "diets": []
   },
@@ -1214,8 +1238,14 @@ const RECIPE_DATA = [
       "Simmer: Return the sausage slices with the remaining cabbage, drained cannellini beans, chopped tomatoes and 750ml chicken stock. Bring to a gentle simmer, partially cover and cook for 15–20 minutes until cabbage is tender and sausage centres are cooked to 75°C.",
       "Finish and season: Stir in 1 tsp Worcestershire sauce, as used when the dish was made. Add freshly ground black pepper, check for salt and, if desired, a teaspoon of lemon juice to lift the flavour. Divide between four bowls."
     ],
-    "nutrition": null,
-    "nutritionNote": "Earlier estimate about 400–500 kcal per serving; actual calories depend substantially on the sausages chosen and portion sizes, so no verified nutrition is shown.",
+    "nutrition": {
+      "kcal": 445,
+      "protein": 23.5,
+      "carbs": 31,
+      "fat": 23.3,
+      "fibre": 9.7
+    },
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Assumes 425g Cumberland sausages (about 260 kcal/100g), 500g cabbage, a 400g tin of cannellini beans yielding approximately 240g drained, plus the sauce and stock. No optional extra oil; sausage brands vary.",
     "recipeNote": "Nicole and Tom cooked and liked this on 14 December 2026, adding Worcestershire sauce, which is now included in the recipe. No numeric rating was provided. Choucroute garnie now has its own unrated full recipe; Fake cassoulet remains a future idea."
   },
   {
@@ -1267,8 +1297,14 @@ const RECIPE_DATA = [
       "Add the parboiled potatoes and raw gammon steak to the casserole, nestling them into the sauerkraut and cooking liquid. Cover and simmer gently for another 15–20 minutes, adding the frankfurters for the final 8–10 minutes (or following their packet instructions). If using already-cooked pork loin, add it towards the end to reheat. Add a splash more stock if needed. Check that the potatoes are completely tender, the raw pork is cooked through and the sausages are piping hot throughout.",
       "If the sauerkraut is too wet, remove the lid towards the end to reduce the liquid. Taste before adding any salt, as the cured meats are already salty. Remove the bay leaf and serve the sauerkraut, potatoes and meats together with Dijon mustard."
     ],
-    "nutrition": null,
-    "nutritionNote": "Not calculated; the nutrition depends on the particular sausages, cured meats and potato portions used.",
+    "nutrition": {
+      "kcal": 430,
+      "protein": 23.9,
+      "carbs": 19.1,
+      "fat": 25.5,
+      "fibre": 5.3
+    },
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Assumes two garlic sausages total 200g, two frankfurters total 100g, 175ml stock, 25g Dijon mustard in the batch and ordinary pork products. Meats and brands make this especially variable.",
     "servingSuggestion": "This batch makes 3–4 portions. Slice the sausages and gammon to divide them between plates. Boil the potatoes first, then finish them in the casserole so they absorb the Riesling, smoked bacon and juniper flavours.",
     "recipeNote": "Nicole and Tom found that the original quantities made three generous portions or four moderate portions, rather than the two originally expected. The recipe is set to four servings for the portion-size calculator; the original cooked quantities are unchanged. Garlic and pork sausages replace traditional smoked Alsatian sausage; gammon or smoked pork loin both work. On the first cook, raw potatoes did not soften sufficiently in the sauerkraut. The revised method parboils them separately before finishing in the casserole. Rated 4.5/5 by Nicole and Tom."
   },
@@ -1323,8 +1359,14 @@ const RECIPE_DATA = [
       "Steam the tenderstem broccoli for 4–5 minutes until tender but still slightly crisp.",
       "Remove the thyme stalks, taste the sauce and adjust with extra Dijon if sharper flavour is wanted, or a splash of stock if too thick. Serve the chicken and mushrooms with the sauce spooned over and broccoli alongside."
     ],
-    "nutrition": null,
-    "nutritionNote": "Not calculated; nutrition depends on the brands and quantities actually used.",
+    "nutrition": {
+      "kcal": 475,
+      "protein": 34.3,
+      "carbs": 9.4,
+      "fat": 31.2,
+      "fibre": 4.1
+    },
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Assumes 300g raw boneless skinless chicken thighs, 150g mushrooms, 50ml double cream, 15g butter, both mustards, 75ml Riesling (with some alcohol reduced away) and 150g tenderstem broccoli. Includes all sauce shared between two portions.",
     "recipeNote": "Brown the chicken and mushrooms well and reduce the wine before adding cream for a deeper, more savoury sauce. Two servings; not yet rated."
   }
 ];

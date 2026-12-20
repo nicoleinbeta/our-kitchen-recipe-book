@@ -109,6 +109,16 @@ Two new original-source-linked recipes from **Sally McKenney at Sally's Baking**
 - Editable joint ratings. Rating a recipe 1 or 2 removes it from the visible collection in that browser.
 - Print/copy recipes and export the current recipe data and rating overrides as JSON.
 
+## Nutrition completion audit (20 December 2026)
+
+**42 recipes audited.** Sixteen already had calorie, protein, carbohydrate, fat and fibre data, and eighteen further quantified recipes now have indicative values: **34 of 42** show all five nutrition fields. These estimates include the two-serving **French Dijon Chicken with Mushrooms (R37)** at approximately **475 kcal per portion**.
+
+The other eight cannot responsibly be calculated yet because precise ingredient quantities are missing. Seven are older summary-only entries (R01 through R07); the Purple Carrot taco entry (R28) remains a quantity-incomplete draft. Their nutrition panels explicitly remain unavailable.
+
+New figures use approximate generic composition of raw ingredients, broadly consistent with standard UK food-composition conventions (carbohydrates exclude fibre). They are NOT calculated from verified product packaging and should not be treated as precise. Each updated recipe displays the exact significant assumptions, including quantities inferred for pack sizes, rice cup size, discarded marinade, sauces and serving yield. Optional toppings are generally excluded.
+
+**Special cases:** R25's oil marinade depends strongly on how much is discarded; R34 models one dry rice cup as 185g, which is unconfirmed; R26 includes only 45g dressing used, rather than the full separately mixed dressing; B01 reports **per slice (one-twelfth loaf)**, B05 reports **per single bite**, and S03 reports **per eighth of sauce batch**. The existing 16 nutrition entries were checked for populated numerical fields but were not re-derived or overwritten.
+
 ## Nutrition accuracy
 
 Numbers are **rough estimates**, generated from illustrative average ingredient values rather than Ocado-specific labels. They reflect typical raw ingredient weights, assumed edible portions and the recipe's average distribution. They are not nutrition advice, diagnostic or treatment guidance. Recipe quantities are scaled for shopping/cooking; the estimated nutrition **per serving** stays the same when the batch is scaled proportionally. If more/less oil, sauces or feta are used, the actual totals change. The 2% Greek yoghurt assumption may be different from your selected brand. Spices, citrus and garnishes are often omitted from the nutrition calculation where negligible, so figures will not precisely match meal-tracking apps.

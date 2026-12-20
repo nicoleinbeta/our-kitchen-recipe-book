@@ -49,7 +49,13 @@ RECIPE_DATA.push(...[
       "Mix finely chopped broccoli with crushed pistachios, chopped red chilli, coriander, mint and pieces of date.",
       "Toss with 45g prepared dressing; add the pumpkin seeds and squeeze a lime wedge over the salad just before serving."
     ],
-    "nutrition": null,
+    "nutrition": {
+      "kcal": 455,
+      "protein": 14.5,
+      "carbs": 23.8,
+      "fat": 33.5,
+      "fibre": 8.8
+    },
     "supplementarySource": {
       "name": "POT GANG, sharing a Dishoom dressing recipe",
       "url": "https://www.potgang.co.uk/blogs/recipes/chilli-broccoli-salad"
@@ -58,7 +64,8 @@ RECIPE_DATA.push(...[
     "diets": [
       "vegan",
       "vegetarian"
-    ]
+    ],
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Counts only the 45g lime-and-chilli dressing used in the salad, not the entire separate dressing batch: approximately 20ml oil and 6g sugar in that portion. Assumes 200g broccoli and all nuts/seeds eaten."
   },
   {
     "id": "R27",
@@ -98,11 +105,18 @@ RECIPE_DATA.push(...[
       "Simmer spring onion whites with garlic, sugar, soy sauce, rice vinegar and chilli crisp for a couple of minutes.",
       "Add the onion greens, then spoon the sauce over the tofu and add optional sesame seeds or oil."
     ],
-    "nutrition": null,
+    "nutrition": {
+      "kcal": 205,
+      "protein": 13.8,
+      "carbs": 11.2,
+      "fat": 11,
+      "fibre": 1.5
+    },
     "diets": [
       "vegan",
       "vegetarian"
-    ]
+    ],
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Assumes 450g silken tofu and 15g chilli crisp at approximately 550 kcal/100g. Optional sesame seeds and sesame oil are excluded; chilli-crisp brands vary."
   },
   {
     "id": "R28",
@@ -201,11 +215,18 @@ RECIPE_DATA.push(...[
       "Heat an ovenproof pan with oil and brown the tempeh. Add chopped shallots, chilli, tomatoes, tomato purée and star anise.",
       "Add vegetable stock and diced squash, cover and transfer to a 180°C oven for roughly 20 minutes. Finish with torn basil; bread is optional."
     ],
-    "nutrition": null,
+    "nutrition": {
+      "kcal": 435,
+      "protein": 26.6,
+      "carbs": 38.5,
+      "fat": 18.3,
+      "fibre": 12.7
+    },
     "diets": [
       "vegan",
       "vegetarian"
-    ]
+    ],
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Assumes a 200g packet of tempeh, 100g shallots, 250g tomatoes, 200g squash and 15ml cooking oil. Optional bread is excluded; the exact packet weight may vary."
   },
   {
     "id": "R30",
@@ -255,13 +276,20 @@ RECIPE_DATA.push(...[
       "For the optional crisps, roast thinly sliced parsnip with oil at 190°C fan until golden.",
       "Blend the soup with lime juice, adjust seasoning and finish with coriander leaves and your chosen toppings."
     ],
-    "nutrition": null,
+    "nutrition": {
+      "kcal": 285,
+      "protein": 6.2,
+      "carbs": 28.7,
+      "fat": 14.4,
+      "fibre": 7
+    },
     "recipeNote": "Toppings, including parsnip crisps, peanuts and chilli sauce, are optional. Choose vegetable stock for a vegetarian version.",
     "diets": [
       "vegan",
       "vegetarian"
     ],
-    "dietNote": "This is vegan/vegetarian only if you choose the vegetable-stock option; the alternative chicken stock is neither."
+    "dietNote": "This is vegan/vegetarian only if you choose the vegetable-stock option; the alternative chicken stock is neither.",
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Assumes a 300g sweet potato, 300g total parsnips, 60g dry red lentils and 400ml full-fat coconut milk. Uses vegetable stock. Optional peanuts, coconut topping and parsnip crisps are excluded."
   },
   {
     "id": "R31",
@@ -305,11 +333,18 @@ RECIPE_DATA.push(...[
       "Add stock, dry orzo and drained chickpeas. Simmer gently for about nine minutes until the pasta is tender.",
       "Stir tahini and lemon juice into the soup off the heat, then wilt the greens and season with fresh dill, salt and pepper."
     ],
-    "nutrition": null,
+    "nutrition": {
+      "kcal": 330,
+      "protein": 13.2,
+      "carbs": 41.2,
+      "fat": 10.5,
+      "fibre": 9.9
+    },
     "diets": [
       "vegan",
       "vegetarian"
-    ]
+    ],
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Assumes 180g uncooked wholewheat orzo, around 500g chickpeas drained from two 425g tins, 60g tahini and 15ml olive oil. Swapping water for oil changes the result."
   },
   {
     "id": "B01",
@@ -344,7 +379,13 @@ RECIPE_DATA.push(...[
       "Fold the dough gently, rest briefly, shape into a round and leave on a dusted cloth to rise for about two hours.",
       "Preheat an ovenproof lidded pot at 230°C. Bake the dough inside for 30 minutes with the lid on and another 20–30 minutes uncovered. Cool before cutting."
     ],
-    "nutrition": null,
+    "nutrition": {
+      "kcal": 150,
+      "protein": 4.7,
+      "carbs": 29.5,
+      "fat": 0.6,
+      "fibre": 1.4
+    },
     "fixedYield": true,
     "yieldLabel": "One large loaf",
     "plannerReady": false,
@@ -354,7 +395,9 @@ RECIPE_DATA.push(...[
       "vegan",
       "vegetarian"
     ],
-    "dietNote": "Use vegetable-based dusting ingredients; plain flour, yeast, salt and water are vegan."
+    "dietNote": "Use vegetable-based dusting ingredients; plain flour, yeast, salt and water are vegan.",
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Nutrition PER SLICE, assuming one loaf is cut into 12 equal slices. Assumes 500g flour and a small amount of flour/semolina dusting. Actual slice size varies.",
+    "nutritionBasis": "slice (1/12 of loaf)"
   },
   {
     "id": "B02",
@@ -391,13 +434,20 @@ RECIPE_DATA.push(...[
       "Rub diced cold butter into the flour until coarse. Mix in the buttermilk only until the dough comes together.",
       "Place 12 spaced scoops on a tray and bake around 15 minutes until lightly golden."
     ],
-    "nutrition": null,
+    "nutrition": {
+      "kcal": 230,
+      "protein": 3.9,
+      "carbs": 26.2,
+      "fat": 12,
+      "fibre": 0.9
+    },
     "fixedYield": true,
     "yieldLabel": "12 biscuits",
     "plannerReady": false,
     "diets": [
       "vegetarian"
-    ]
+    ],
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Nutrition per biscuit from a batch of 12. Assumes 375g flour, 25g sugar, 170g unsalted butter and 240ml buttermilk."
   },
   {
     "id": "B03",
@@ -437,7 +487,13 @@ RECIPE_DATA.push(...[
       "Dip each pretzel in a boiling water and bicarbonate bath for about 30 seconds. Sprinkle with coarse salt if using.",
       "Bake at 230°C conventional (about 210°C fan) for roughly 14 minutes, until deep golden."
     ],
-    "nutrition": null,
+    "nutrition": {
+      "kcal": 210,
+      "protein": 4.5,
+      "carbs": 33.4,
+      "fat": 5.5,
+      "fibre": 1.5
+    },
     "fixedYield": true,
     "yieldLabel": "4 large or 6 smaller pretzels",
     "plannerReady": false,
@@ -445,7 +501,9 @@ RECIPE_DATA.push(...[
     "diets": [
       "vegan",
       "vegetarian"
-    ]
+    ],
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Nutrition per small pretzel assuming six in the batch. If making four large pretzels instead, each will have roughly 1.5 times these values. Sodium bicarbonate from the boiling bath is excluded.",
+    "nutritionBasis": "smaller pretzel (1/6 batch)"
   },
   {
     "id": "B04",
@@ -483,14 +541,21 @@ RECIPE_DATA.push(...[
       "Boil each bagel gently for one minute per side, or two minutes per side for extra chew. Add toppings while wet.",
       "Bake at 220°C conventional (about 200°C fan) for 20–25 minutes until golden."
     ],
-    "nutrition": null,
+    "nutrition": {
+      "kcal": 205,
+      "protein": 6.3,
+      "carbs": 41.2,
+      "fat": 0.9,
+      "fibre": 2
+    },
     "fixedYield": true,
     "yieldLabel": "8 medium bagels",
     "plannerReady": false,
     "diets": [
       "vegan",
       "vegetarian"
-    ]
+    ],
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Nutrition per bagel based on eight equal bagels. Optional toppings and any extra dusting flour are excluded."
   },
   {
     "id": "B05",
@@ -538,12 +603,20 @@ RECIPE_DATA.push(...[
       "Boil 2.1 litres water with the 120g bicarbonate of soda in a large pot. Lower eight to ten dough pieces into the bath at a time for just 10–15 seconds, then lift out with a slotted spoon and drain well.",
       "Place the dipped pieces on the trays and scatter with coarse sea salt while the surfaces are damp. Bake for about 15 minutes until nicely browned. Serve warm, ideally with the separate Spicy Nacho Cheese Sauce recipe."
     ],
-    "nutrition": null,
+    "nutrition": {
+      "kcal": 30,
+      "protein": 0.9,
+      "carbs": 6.2,
+      "fat": 0.3,
+      "fibre": 0.3
+    },
     "fixedYield": true,
     "yieldLabel": "About 60 bite-sized pretzels (5 dozen)",
     "plannerReady": false,
     "servingSuggestion": "Pair with the separate Spicy Nacho Cheese Sauce recipe (S03), also credited to Sally McKenney. The sauce is a different recipe and not included in this batch.",
-    "recipeNote": "Condensed and reworded from Sally's Baking, preserving the author's full original batch and bicarbonate of soda dipping method. The quick bath should only be 10–15 seconds; leaving the bites longer can give them an unpleasant alkaline flavour. To freeze, bake without the salt topping, cool, freeze in an airtight bag, then sprinkle with salt when reheating. Not yet tested or rated in Our Test Kitchen. For the original tutorial, shaping photos and full notes, use the linked source."
+    "recipeNote": "Condensed and reworded from Sally's Baking, preserving the author's full original batch and bicarbonate of soda dipping method. The quick bath should only be 10–15 seconds; leaving the bites longer can give them an unpleasant alkaline flavour. To freeze, bake without the salt topping, cool, freeze in an airtight bag, then sprinkle with salt when reheating. Not yet tested or rated in Our Test Kitchen. For the original tutorial, shaping photos and full notes, use the linked source.",
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Nutrition per INDIVIDUAL pretzel bite assuming 60 pieces, not per handful. Does not include cheese sauce; bicarbonate used in boiling water is excluded.",
+    "nutritionBasis": "pretzel bite (1/60 batch)"
   },
   {
     "id": "S03",
@@ -586,12 +659,20 @@ RECIPE_DATA.push(...[
       "Reduce the heat to low and gradually whisk in the freshly grated cheddar until just melted and smooth. Avoid boiling once the cheese goes in.",
       "Add the hot sauce and cayenne, starting with less if preferred. Taste, season with salt and pepper, and serve warm with the separate Soft Pretzel Bites (B05), tortilla chips or vegetables. If it thickens on standing, gently rewarm with a splash of milk."
     ],
-    "nutrition": null,
+    "nutrition": {
+      "kcal": 230,
+      "protein": 10.4,
+      "carbs": 6.1,
+      "fat": 18.5,
+      "fibre": 0.1
+    },
     "fixedYield": true,
     "yieldLabel": "About 2 US cups (roughly 480ml), around eight 60ml portions",
     "plannerReady": false,
     "servingSuggestion": "Ideal alongside Sally's Soft Pretzel Bites (B05), stored as a separate recipe. Also works with steamed broccoli or tortilla chips.",
     "dietNote": "Can be vegetarian if you choose cheddar made with vegetarian rennet; check the cheese packaging.",
-    "recipeNote": "This is Sally McKenney's cheese dip in its original approximately two-cup batch, with instructions summarised rather than copied. The author's recipe says to refrigerate leftovers for up to five days; reheat gently. Grate cheese from a block for a smoother sauce. Not yet tasted or numerically rated in Our Test Kitchen."
+    "recipeNote": "This is Sally McKenney's cheese dip in its original approximately two-cup batch, with instructions summarised rather than copied. The author's recipe says to refrigerate leftovers for up to five days; reheat gently. Grate cheese from a block for a smoother sauce. Not yet tasted or numerically rated in Our Test Kitchen.",
+    "nutritionNote": "Indicative estimate from typical ingredient composition, not verified product labels. Nutrition per one eighth of the original batch (labelled as approximately 60ml). Assumes full-fat milk, 250g cheddar and all butter; hot sauce and cheese brand affect totals.",
+    "nutritionBasis": "portion (1/8 sauce batch)"
   }
 ]);
